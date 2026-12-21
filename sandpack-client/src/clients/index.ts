@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any,prefer-rest-params */
 import type { ClientOptions, SandboxSetup } from "../types";
 
 import type { SandpackClient as SandpackClientBase } from "./base";

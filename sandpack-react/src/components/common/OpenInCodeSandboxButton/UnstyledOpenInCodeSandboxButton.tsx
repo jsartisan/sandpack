@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
 import type { SandpackBundlerFiles } from "@codesandbox/sandpack-client";
 import LZString from "lz-string";
 import * as React from "react";

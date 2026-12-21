@@ -152,7 +152,6 @@ export const SandpackPreview = React.forwardRef<
       }
 
       iframe.current.src = newUrl;
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     };
 
     return (

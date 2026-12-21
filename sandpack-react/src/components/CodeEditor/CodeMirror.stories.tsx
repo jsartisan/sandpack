@@ -148,7 +148,6 @@ export default function List() {
   );
   return <ul>{listItems}</ul>;
 }`}
-      readOnly
       decorators={[
         { className: "highlight", line: 1 },
         { className: "highlight", line: 9 },
@@ -169,6 +168,7 @@ export default function List() {
       ]}
       fileType="jsx"
       initMode="immediate"
+      readOnly
     />
   </SandpackProvider>
 ));

@@ -107,10 +107,8 @@ export class SandpackRuntime extends SandpackClient {
             "fs",
             async (data) => {
               if (data.method === "isFile") {
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 return this.options.fileResolver!.isFile(data.params[0]);
               } else if (data.method === "readFile") {
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 return this.options.fileResolver!.readFile(data.params[0]);
               } else {
                 throw new Error("Method not supported");

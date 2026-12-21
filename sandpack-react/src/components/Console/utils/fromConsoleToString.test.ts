@@ -1,8 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
+
 import type { Message } from "./fromConsoleToString";
 import { fromConsoleToString } from "./fromConsoleToString";
 

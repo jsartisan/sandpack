@@ -110,7 +110,7 @@ export const getSandpackStateFromProps = (
 
   return {
     visibleFiles: existOpenPath,
-    /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
+
     activeFile: activeFile!,
     files,
     environment: projectSetup.environment,

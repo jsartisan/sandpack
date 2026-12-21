@@ -35,7 +35,7 @@
   "scripts": {
     "clean": "rm -rf dist",
     "test": "vitest run",
-    "lint": "eslint '**/*.ts?(x)' --fix",
+    "lint": "eslint .",
     "build": "pnpm run clean && rollup -c",
     "build:publish": "pnpm run build",
     "dev": "storybook dev -p 6006 --quiet",

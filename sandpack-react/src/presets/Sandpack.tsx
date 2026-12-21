@@ -86,7 +86,6 @@ export const Sandpack: SandpackInternal = ({
   const [counter, setCounter] = React.useState(0);
   const hasRightColumn = options.showConsole || options.showConsoleButton;
 
-  /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
   const templateFiles = SANDBOX_TEMPLATES[template!] ?? {};
   const mode = (
     options?.layout
