@@ -11,19 +11,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Setup | Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Setup | pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup | Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: "yarn"
+          cache: "pnpm"
 
       - name: Setup | Install dependencies
-        run: yarn install --prefer-offline
+        run: pnpm install --frozen-lockfile
 
       - name: Test | Jest
-        run: yarn test
+        run: pnpm test
 
   lint:
     name: Lint
@@ -31,19 +34,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Setup | Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Setup | pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup | Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: "yarn"
+          cache: "pnpm"
 
       - name: Setup | Install dependencies
-        run: yarn install --prefer-offline
+        run: pnpm install --frozen-lockfile
 
       - name: Lint | Eslint
-        run: yarn lint
+        run: pnpm lint
 
   format:
     name: Format
@@ -51,19 +57,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Setup | Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Setup | pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup | Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: "yarn"
+          cache: "pnpm"
 
       - name: Setup | Install dependencies
-        run: yarn install --prefer-offline
+        run: pnpm install --frozen-lockfile
 
       - name: Format
-        run: yarn format:check
+        run: pnpm format:check
 
   typecheck:
     name: Typecheck
@@ -71,16 +80,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Setup | Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Setup | pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup | Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          cache: "yarn"
+          cache: "pnpm"
 
       - name: Setup | Install dependencies
-        run: yarn install --prefer-offline
+        run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        run: yarn typecheck
+        run: pnpm typecheck

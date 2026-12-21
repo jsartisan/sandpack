@@ -37,15 +37,14 @@
   },
   "scripts": {
     "clean": "rm -rf dist sandpack src/clients/node/inject-scripts/dist",
-    "prebuild": "yarn run clean",
     "test": "jest .",
     "lint": "eslint '**/*.ts?(x)' --fix",
-    "build": "rollup -c --bundleConfigAsCjs",
-    "build:publish": "yarn build && gulp",
+    "build": "pnpm run clean && rollup -c --bundleConfigAsCjs",
+    "build:publish": "pnpm run build && gulp",
     "build:bundler": "gulp",
     "format": "prettier --write '**/*.{ts,tsx,js,jsx}'",
     "format:check": "prettier --check '**/*.{ts,tsx}'",
-    "dev": "yarn build -- --watch"
+    "dev": "pnpm run build --watch"
   },
   "files": [
     "dist",

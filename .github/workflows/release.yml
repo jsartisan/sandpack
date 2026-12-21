@@ -67,7 +67,7 @@ jobs:
         run: npm whoami
 
       - name: Setup | Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
 
@@ -76,10 +76,11 @@ jobs:
           git config user.name 'codesandbot[bot]'
           git config user.email 'codesandbot[bot]@users.noreply.github.com'
 
-      - name: Install dependencies and cache
-        uses: bahmutov/npm-install@v1
-        with:
-          useLockFile: true
+      - name: Setup | pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Prepare | Download artifacts
         uses: actions/download-artifact@v4
@@ -88,16 +89,16 @@ jobs:
           path: bundler
 
       - name: Prepare | Lerna Version
-        run: yarn lerna version --yes --no-private
+        run: pnpm lerna version --yes --no-private
 
       - name: Prepare | Build
         run: |
-          yarn workspace @codesandbox/sandpack-client build:publish
-          yarn workspace @codesandbox/sandpack-react build:publish
-          yarn workspace @codesandbox/sandpack-themes build:publish
+          pnpm --filter @codesandbox/sandpack-client build:publish
+          pnpm --filter @codesandbox/sandpack-react build:publish
+          pnpm --filter @codesandbox/sandpack-themes build:publish
 
       - name: Release | Lerna Publish
-        run: lerna publish from-package --yes
+        run: pnpm lerna publish from-package --yes
 
       # Publish to GitHub packages too
 

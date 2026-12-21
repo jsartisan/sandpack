@@ -1,0 +1,15 @@
+packages:
+  - sandpack-client
+  - sandpack-react
+  - sandpack-themes
+  - website/*
+allowBuilds:
+  "@napi-rs/simple-git-linux-x64-gnu": true
+  "@parcel/watcher": true
+  core-js: false
+  es5-ext: false
+  esbuild: true
+  lightningcss-cli: true
+  nx: true
+  puppeteer: false
+  turbo: true

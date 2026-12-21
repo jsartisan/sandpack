@@ -1,6 +1,6 @@
 {
   "packages": ["sandpack-client", "sandpack-react"],
-  "npmClient": "yarn",
+  "npmClient": "pnpm",
   "command": {
     "version": {
       "createRelease": "github",

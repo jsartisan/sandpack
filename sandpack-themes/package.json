@@ -15,10 +15,9 @@
   "sideEffects": false,
   "scripts": {
     "clean": "rm -rf dist",
-    "prebuild": "yarn run clean",
-    "build": "rollup -c && yarn build:types",
+    "build": "pnpm run clean && rollup -c && pnpm run build:types",
     "build:types": "tsc -p tsconfig.json",
-    "build:publish": "yarn build",
+    "build:publish": "pnpm run build",
     "typecheck": "tsc"
   },
   "devDependencies": {
