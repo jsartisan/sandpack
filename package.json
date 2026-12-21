@@ -26,35 +26,29 @@
   "author": "CodeSandbox",
   "license": "Apache-2.0",
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-replace": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "@rollup/plugin-typescript": "^12.4.0",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-import-x": "^4.20.4",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
     "jsdom": "^31.3.0",
     "lerna": "^7.4.1",
     "lerna-changelog": "^2.2.0",
     "lint-staged": "^10.5.4",
+    "oxlint": "^1.98.0",
     "prettier": "^3.10.3",
     "rollup": "^5.1.0",
     "rollup-plugin-string": "^3.0.0",
     "tslib": "^2.9.1",
     "turbo": "^2.11.17",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*": "prettier -u --write",
-    "*.{js,jsx,ts,tsx}": "eslint --cache --fix"
+    "*.{ts,tsx}": "oxlint --fix"
   }
 }

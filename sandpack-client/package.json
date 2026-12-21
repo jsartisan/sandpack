@@ -38,7 +38,7 @@
   "scripts": {
     "clean": "rm -rf dist sandpack src/clients/node/inject-scripts/dist",
     "test": "vitest run",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "build": "pnpm run clean && rollup -c --bundleConfigAsCjs",
     "build:publish": "pnpm run build && gulp",
     "build:bundler": "gulp",
