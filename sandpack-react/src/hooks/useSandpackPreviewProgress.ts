@@ -1,10 +1,10 @@
-import type { WorkerStatusUpdate } from "@codesandbox/nodebox";
+import type { NodeRuntimeProgress } from "@codesandbox/sandpack-client";
 import * as React from "react";
 
 import { useSandpack } from "./useSandpack";
 
 const mapProgressMessage = (
-  originalMessage: WorkerStatusUpdate & { command?: string },
+  originalMessage: NodeRuntimeProgress & { command?: string },
   firstTotalPending: number
 ): string | null => {
   switch (originalMessage.state) {

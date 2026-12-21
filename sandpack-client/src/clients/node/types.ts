@@ -1,10 +1,10 @@
-import type { FilesMap, WorkerStatusUpdate } from "@codesandbox/nodebox";
-
 import type {
   BaseSandpackMessage,
   SandpackErrorMessage,
   SandpackLogLevel,
 } from "../..";
+
+import type { NodeRuntimeFilesMap, NodeRuntimeProgress } from "./runtime/types";
 
 type SandpackStandartMessages =
   | {
@@ -19,7 +19,7 @@ type SandpackStandartMessages =
 type SandpackBundlerMessages =
   | {
       type: "compile";
-      modules: FilesMap;
+      modules: NodeRuntimeFilesMap;
       template?: string;
       logLevel?: SandpackLogLevel;
     }
@@ -58,7 +58,10 @@ type SandpackURLsMessages =
 type SandpackShellMessages =
   | { type: "shell/restart" }
   | { type: "shell/openPreview" }
-  | { type: "shell/progress"; data: WorkerStatusUpdate & { command?: string } };
+  | {
+      type: "shell/progress";
+      data: NodeRuntimeProgress & { command?: string };
+    };
 
 export type SandpackNodeMessage = BaseSandpackMessage &
   (
