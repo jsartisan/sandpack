@@ -15,6 +15,6 @@ Hook(window.console, (log) => {
       log: Array.isArray(encodeMessage) ? encodeMessage[0] : encodeMessage,
       channelId: scope.channelId,
     },
-    "*"
+    "*",
   );
 });

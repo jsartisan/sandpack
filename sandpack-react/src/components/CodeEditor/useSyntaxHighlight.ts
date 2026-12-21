@@ -27,7 +27,7 @@ export const useSyntaxHighlight = ({
               className,
               key: `${to}${offSet}`,
             })
-          : children
+          : children,
       );
 
       offSet = to;

@@ -240,8 +240,8 @@ importers:
         specifier: ^10.5.4
         version: 10.5.4(supports-color@8.1.1)
       prettier:
-        specifier: ^2.2.1
-        version: 2.8.8
+        specifier: ^3.10.3
+        version: 3.10.3
       rollup:
         specifier: ^3.9.1
         version: 3.29.5
@@ -8764,6 +8764,11 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   pretty-format@27.5.1:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
@@ -14317,13 +14322,17 @@ snapshots:
       clean-stack: 2.2.0
       indent-string: 4.0.0
 
-  ajv-errors@1.0.1(ajv@6.12.6):
+  ajv-errors@1.0.1(ajv@6.15.0):
     dependencies:
-      ajv: 6.12.6
+      ajv: 6.15.0
 
   ajv-keywords@3.5.2(ajv@6.12.6):
     dependencies:
       ajv: 6.12.6
+
+  ajv-keywords@3.5.2(ajv@6.15.0):
+    dependencies:
+      ajv: 6.15.0
 
   ajv@6.12.6:
     dependencies:
@@ -14587,7 +14596,7 @@ snapshots:
 
   assert@1.5.1:
     dependencies:
-      object.assign: 4.1.4
+      object.assign: 4.1.7
       util: 0.10.4
 
   assert@2.1.0:
@@ -21059,6 +21068,8 @@ snapshots:
 
   prettier@2.8.8: {}
 
+  prettier@3.10.3: {}
+
   pretty-format@27.5.1:
     dependencies:
       ansi-regex: 5.0.1
@@ -21803,9 +21814,9 @@ snapshots:
 
   schema-utils@1.0.0:
     dependencies:
-      ajv: 6.12.6
-      ajv-errors: 1.0.1(ajv@6.12.6)
-      ajv-keywords: 3.5.2(ajv@6.12.6)
+      ajv: 6.15.0
+      ajv-errors: 1.0.1(ajv@6.15.0)
+      ajv-keywords: 3.5.2(ajv@6.15.0)
 
   schema-utils@3.1.1:
     dependencies:
@@ -22548,7 +22559,7 @@ snapshots:
 
   terser@4.8.2:
     dependencies:
-      acorn: 8.14.0
+      acorn: 8.19.2
       commander: 2.20.3
       source-map: 0.6.1
       source-map-support: 0.5.21
@@ -23451,8 +23462,8 @@ snapshots:
       '@webassemblyjs/wasm-edit': 1.9.0
       '@webassemblyjs/wasm-parser': 1.9.0
       acorn: 6.4.2
-      ajv: 6.12.6
-      ajv-keywords: 3.5.2(ajv@6.12.6)
+      ajv: 6.15.0
+      ajv-keywords: 3.5.2(ajv@6.15.0)
       chrome-trace-event: 1.0.4
       enhanced-resolve: 4.5.0
       eslint-scope: 4.0.3

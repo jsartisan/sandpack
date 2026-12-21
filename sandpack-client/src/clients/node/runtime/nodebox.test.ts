@@ -30,7 +30,7 @@ describe(createNodeboxRuntime, () => {
     });
 
     await expect(
-      createRuntime().preview.getUrlByProcessId("shell-1")
+      createRuntime().preview.getUrlByProcessId("shell-1"),
     ).resolves.toBe("https://preview.test");
     expect(mockGetByShellId).toHaveBeenCalledWith("shell-1");
   });
@@ -39,7 +39,7 @@ describe(createNodeboxRuntime, () => {
     const runtime = createRuntime();
 
     expect(runtime.isPreviewLoadedMessage({ type: "PREVIEW_LOADED" })).toBe(
-      true
+      true,
     );
     expect(runtime.isPreviewLoadedMessage({ type: "urlchange" })).toBe(false);
     expect(runtime.isPreviewLoadedMessage(null)).toBe(false);
@@ -63,7 +63,7 @@ describe(createNodeboxRuntime, () => {
         code: "exports.activate = () => {}",
         scope: { channelId: "abc" },
       },
-      "*"
+      "*",
     );
   });
 
@@ -79,7 +79,7 @@ describe(createNodeboxRuntime, () => {
     expect(mockWatch).toHaveBeenCalledWith(
       ["*"],
       ["node_modules"],
-      expect.any(Function)
+      expect.any(Function),
     );
     expect(listener).toHaveBeenCalledWith({
       type: "change",

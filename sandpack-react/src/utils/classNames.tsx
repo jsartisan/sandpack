@@ -27,7 +27,7 @@ export const useClassNames = () => {
   return function sandpackClassNames(
     customClassName: string,
     /* eslint-disable @typescript-eslint/no-explicit-any */
-    allClassNames: any[] = []
+    allClassNames: any[] = [],
   ): string {
     const custom = `${THEME_PREFIX}-${customClassName}`;
 

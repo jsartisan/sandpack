@@ -20,7 +20,7 @@ export function setupHistoryListeners({
         forward: historyPosition < historyList.length - 1,
         channelId: scope.channelId,
       },
-      "*"
+      "*",
     );
   };
 

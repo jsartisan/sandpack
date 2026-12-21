@@ -119,7 +119,7 @@ export const FileTabs = ({
     } else {
       return calculateNearestUniquePath(
         currentPath,
-        pathsWithDuplicateFileNames
+        pathsWithDuplicateFileNames,
       );
     }
   };

@@ -75,13 +75,13 @@ const formatSymbols = (message: Message): any => {
 const arrayToString = (
   output: Array<any>,
   references: Array<Message>,
-  level: number
+  level: number,
 ) => {
   const mergeArray = output.reduce<string>((acc, curr, index) => {
     return `${acc}${index ? ", " : ""}${fromConsoleToString(
       curr,
       references,
-      level
+      level,
     )}`;
   }, "");
 
@@ -91,7 +91,7 @@ const arrayToString = (
 const objectToString = (
   output: Record<string, Message>,
   references: Array<Message>,
-  level: number
+  level: number,
 ) => {
   const constructorName =
     output.constructor.name !== "Object" ? `${output.constructor.name} ` : "";
@@ -115,7 +115,7 @@ const objectToString = (
 
       return acc + `${comma}${breakLine}${key}: ` + formatted;
     },
-    ""
+    "",
   );
 
   return `${constructorName}{ ${formattedObject}${
@@ -126,7 +126,7 @@ const objectToString = (
 export const fromConsoleToString = (
   message: Message,
   references: Array<Message>,
-  level = 0
+  level = 0,
 ): string => {
   try {
     const output = formatSymbols(message);

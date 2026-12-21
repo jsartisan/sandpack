@@ -56,6 +56,6 @@ export function highlightDecorators(positions: Decorators): Extension {
     },
     {
       decorations: (v) => v.decorations,
-    }
+    },
   );
 }

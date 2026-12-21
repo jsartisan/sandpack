@@ -137,5 +137,5 @@ export default tseslint.config(
     files: ["**/*.test.{ts,tsx}", "**/test-setup.ts"],
     languageOptions: { globals: globals.vitest },
   },
-  prettier
+  prettier,
 );

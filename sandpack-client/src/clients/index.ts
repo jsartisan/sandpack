@@ -7,7 +7,7 @@ export type { SandpackClient } from "./base";
 export async function loadSandpackClient(
   iframeSelector: string | HTMLIFrameElement,
   sandboxSetup: SandboxSetup,
-  options: ClientOptions = {}
+  options: ClientOptions = {},
 ): Promise<SandpackClientBase> {
   const template = sandboxSetup.template ?? "parcel";
 

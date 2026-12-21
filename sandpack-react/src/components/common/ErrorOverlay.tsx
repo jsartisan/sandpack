@@ -53,7 +53,7 @@ export const ErrorOverlay: React.FC<ErrorOverlayProps> = (props) => {
 
   const isSandpackBundlerError = errorMessage?.startsWith("[sandpack-client]");
   const privateDependencyError = errorMessage?.includes(
-    "NPM_REGISTRY_UNAUTHENTICATED_REQUEST"
+    "NPM_REGISTRY_UNAUTHENTICATED_REQUEST",
   );
 
   const onSignIn = () => {
