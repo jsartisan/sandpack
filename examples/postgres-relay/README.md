@@ -131,9 +131,13 @@ one.
   maximum frame sizes, and log connects and rejections. The prototype has a
   global cap, an idle timeout and a 16 MiB frame limit only.
 - **Mixed content and local network access.** Browsers allow `ws://localhost`
-  from the HTTPS bundler page, which is why the local demo works. Any other
-  host needs `wss://`. Newer Chrome versions may ask the user before a public
-  page talks to `localhost`.
+  from the HTTPS bundler page, but current Chrome applies Local Network Access
+  checks: a public origin such as `*.codesandbox.io` connecting to `localhost`
+  either triggers a permission prompt or, in headless Chrome, fails with
+  `net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS`. Allow the prompt, launch
+  Chrome with `--disable-features=LocalNetworkAccessChecks` for local testing,
+  or run the relay on a public `wss://` host, which avoids the check and is
+  what a real deployment needs anyway.
 
 ## Files
 
