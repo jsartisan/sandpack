@@ -44,7 +44,7 @@ export const useSandpackPreviewProgress = (
   const { listen } = useSandpack();
 
   React.useEffect(() => {
-    let timer: NodeJS.Timer;
+    let timer: ReturnType<typeof setTimeout>;
     const unsubscribe = listen((message) => {
       if (message.type === "start" && message.firstLoad) {
         setIsReady(false);

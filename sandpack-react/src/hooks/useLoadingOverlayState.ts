@@ -43,7 +43,7 @@ export const useLoadingOverlayState = (
    * Fading transient state
    */
   React.useEffect(() => {
-    let fadeTimeout: NodeJS.Timer;
+    let fadeTimeout: ReturnType<typeof setTimeout>;
 
     if (state === "PRE_FADING" && !externalLoading) {
       setState("FADING");

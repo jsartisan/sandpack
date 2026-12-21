@@ -106,7 +106,7 @@ export const useClient: UseClient = (
     >
   >({});
   const clients = useRef<Record<string, SandpackClientType>>({});
-  const timeoutHook = useRef<NodeJS.Timer | null>(null);
+  const timeoutHook = useRef<ReturnType<typeof setTimeout> | null>(null);
   const unsubscribeClientListeners = useRef<
     Record<string, Record<string, UnsubscribeFunction>>
   >({});
