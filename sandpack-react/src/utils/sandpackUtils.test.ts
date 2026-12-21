@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 import { REACT_TEMPLATE } from "../templates/runtime/react";
 

@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`useSyntaxHighlight renders a css block 1`] = `
+exports[`useSyntaxHighlight > renders a css block 1`] = `
 <div>
   <span
     class="sp-syntax-definition"
@@ -185,7 +185,7 @@ exports[`useSyntaxHighlight renders a css block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a html block 1`] = `
+exports[`useSyntaxHighlight > renders a html block 1`] = `
 <div>
   
 &lt;!DOCTYPE html&gt;
@@ -537,7 +537,7 @@ exports[`useSyntaxHighlight renders a html block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a js block 1`] = `
+exports[`useSyntaxHighlight > renders a js block 1`] = `
 <div>
   <span
     class="sp-syntax-keyword"
@@ -1027,7 +1027,7 @@ exports[`useSyntaxHighlight renders a js block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a jsx block 1`] = `
+exports[`useSyntaxHighlight > renders a jsx block 1`] = `
 <div>
   <span
     class="sp-syntax-keyword"
@@ -1341,7 +1341,7 @@ exports[`useSyntaxHighlight renders a jsx block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a less block 1`] = `
+exports[`useSyntaxHighlight > renders a less block 1`] = `
 <div>
   <span
     class="sp-syntax-keyword"
@@ -1457,7 +1457,7 @@ exports[`useSyntaxHighlight renders a less block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a python block 1`] = `
+exports[`useSyntaxHighlight > renders a python block 1`] = `
 <div>
   <span
     class="sp-syntax-keyword"
@@ -1549,7 +1549,7 @@ exports[`useSyntaxHighlight renders a python block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a shell block 1`] = `
+exports[`useSyntaxHighlight > renders a shell block 1`] = `
 <div>
   #!/bin/sh
 
@@ -1599,7 +1599,7 @@ exports[`useSyntaxHighlight renders a shell block 1`] = `
 </div>
 `;
 
-exports[`useSyntaxHighlight renders a vue block 1`] = `
+exports[`useSyntaxHighlight > renders a vue block 1`] = `
 <div>
   <span
     class="sp-syntax-punctuation"

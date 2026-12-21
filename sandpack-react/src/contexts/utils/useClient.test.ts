@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
 import { renderHook, act } from "@testing-library/react";
@@ -31,7 +31,7 @@ describe(useClient, () => {
       const operations = result.current[1];
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock, "client-id");
       });
@@ -70,7 +70,7 @@ describe(useClient, () => {
       const operations = result.current[1];
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock /* , no client-id */);
       });
@@ -128,7 +128,7 @@ describe(useClient, () => {
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock, "client-id");
       });
@@ -178,7 +178,7 @@ describe(useClient, () => {
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock /* , no client-id */);
       });
@@ -207,7 +207,7 @@ describe(useClient, () => {
 
       // Act: Add listener
       act(() => {
-        const mock = jest.fn();
+        const mock = vi.fn();
         operations.addListener(mock, "client-id");
       });
 
@@ -237,7 +237,7 @@ describe(useClient, () => {
 
       // Act: Add one more listener
       act(() => {
-        const anotherMock = jest.fn();
+        const anotherMock = vi.fn();
         operations.addListener(anotherMock /* , no client-id */);
       });
 
@@ -275,7 +275,7 @@ describe(useClient, () => {
 
       // Add listeners
       act(() => {
-        operations.addListener(jest.fn(), "client-1");
+        operations.addListener(vi.fn(), "client-1");
       });
 
       // Add listener only to the client-1
@@ -283,7 +283,7 @@ describe(useClient, () => {
       expect(getAmountOfListener(operations, "client-2", true)).toBe(0);
 
       act(() => {
-        operations.addListener(jest.fn(), "client-2");
+        operations.addListener(vi.fn(), "client-2");
       });
 
       // Then add a new listener to client-2
@@ -311,10 +311,10 @@ describe(useClient, () => {
       });
 
       act(() => {
-        operations.addListener(jest.fn());
-        operations.addListener(jest.fn());
+        operations.addListener(vi.fn());
+        operations.addListener(vi.fn());
       });
-      const unsubscribe = operations.addListener(jest.fn());
+      const unsubscribe = operations.addListener(vi.fn());
 
       expect(getAmountOfListener(operations, "client-1")).toBe(3);
       expect(getAmountOfListener(operations, "client-2", true)).toBe(3);
@@ -341,9 +341,9 @@ describe(useClient, () => {
           "client-2"
         );
 
-        operations.addListener(jest.fn());
-        operations.addListener(jest.fn());
-        operations.addListener(jest.fn());
+        operations.addListener(vi.fn());
+        operations.addListener(vi.fn());
+        operations.addListener(vi.fn());
 
         await operations.runSandpack();
       });

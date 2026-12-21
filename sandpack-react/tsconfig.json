@@ -29,7 +29,7 @@
     "src/**/*.stories.tsx",
     "src/**/*.test.tsx",
     "src/**/*.test.ts",
-    "src/setup.jest.ts",
+    "src/test-setup.ts",
     "node_modules"
   ]
 }

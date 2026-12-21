@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 import { renderHook, act } from "@testing-library/react";
 import React from "react";
@@ -9,7 +9,7 @@ import { REACT_TEMPLATE, useSandpack } from "..";
 
 import { SandpackProvider } from "./sandpackContext";
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 const createContext = async (): Promise<{ current: UseSandpack }> => {
   const wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -223,7 +223,7 @@ describe(SandpackProvider, () => {
       const instance = await createContext();
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock, "client-id");
       });
@@ -266,7 +266,7 @@ describe(SandpackProvider, () => {
       const instance = await createContext();
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock /* , no client-id */);
       });
@@ -325,7 +325,7 @@ describe(SandpackProvider, () => {
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock, "client-id");
       });
@@ -376,7 +376,7 @@ describe(SandpackProvider, () => {
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock /* , no client-id */);
       });
@@ -405,7 +405,7 @@ describe(SandpackProvider, () => {
 
       // Act: Add listener
       act(() => {
-        const mock = jest.fn();
+        const mock = vi.fn();
         instance.current.listen(mock, "client-id");
       });
 
@@ -437,7 +437,7 @@ describe(SandpackProvider, () => {
 
       // Act: Add one more listener
       act(() => {
-        const anotherMock = jest.fn();
+        const anotherMock = vi.fn();
         instance.current.listen(anotherMock /* , no client-id */);
       });
 
@@ -471,10 +471,10 @@ describe(SandpackProvider, () => {
 
       // Add listeners
       act(() => {
-        instance.current.listen(jest.fn(), "client-1");
+        instance.current.listen(vi.fn(), "client-1");
       });
       const unsubscribeClientTwo = instance.current.listen(
-        jest.fn(),
+        vi.fn(),
         "client-2"
       );
 
@@ -502,10 +502,10 @@ describe(SandpackProvider, () => {
       });
 
       act(() => {
-        instance.current.listen(jest.fn());
-        instance.current.listen(jest.fn());
+        instance.current.listen(vi.fn());
+        instance.current.listen(vi.fn());
       });
-      const unsubscribe = instance.current.listen(jest.fn());
+      const unsubscribe = instance.current.listen(vi.fn());
 
       expect(getAmountOfListener(instance.current, "client-1")).toBe(3);
       expect(getAmountOfListener(instance.current, "client-2", true)).toBe(3);
@@ -528,9 +528,9 @@ describe(SandpackProvider, () => {
           "client-2"
         );
 
-        instance.current.listen(jest.fn());
-        instance.current.listen(jest.fn());
-        instance.current.listen(jest.fn());
+        instance.current.listen(vi.fn());
+        instance.current.listen(vi.fn());
+        instance.current.listen(vi.fn());
       });
 
       expect(getAmountOfListener(instance.current, "client-1")).toBe(3);
