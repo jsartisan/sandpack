@@ -1,6 +1,6 @@
 import cn from "clsx";
 import Slugger from "github-slugger";
-import type { Heading } from "nextra";
+import type { Heading } from "nextra/types";
 import React, { useEffect, useRef, useMemo } from "react";
 import type { ReactElement } from "react";
 import scrollIntoView from "scroll-into-view-if-needed";

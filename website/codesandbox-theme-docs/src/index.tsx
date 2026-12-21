@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import type { PageMapItem, PageOpts } from "nextra";
+import type { PageMapItem, PageOpts } from "nextra/types";
 import type { ReactElement, ReactNode } from "react";
 import React, { useMemo } from "react";
 import "focus-visible";

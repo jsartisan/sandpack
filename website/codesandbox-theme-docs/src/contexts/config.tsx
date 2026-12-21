@@ -1,5 +1,5 @@
 import { ThemeProvider } from "next-themes";
-import type { PageOpts } from "nextra";
+import type { PageOpts } from "nextra/types";
 import type { ReactElement, ReactNode } from "react";
 import React, { createContext, useContext, useState } from "react";
 

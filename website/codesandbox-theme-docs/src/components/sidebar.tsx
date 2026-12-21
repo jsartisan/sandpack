@@ -3,7 +3,7 @@
 import cn from "clsx";
 import Slugger from "github-slugger";
 import { useRouter } from "next/router";
-import type { Heading } from "nextra";
+import type { Heading } from "nextra/types";
 import { ArrowRightIcon } from "nextra/icons";
 import type { ReactElement } from "react";
 import React, { useState, useEffect, useMemo, memo, useRef } from "react";

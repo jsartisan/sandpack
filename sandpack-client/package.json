@@ -64,9 +64,10 @@
   },
   "devDependencies": {
     "@types/node": "^9.3.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "console-feed": "3.3.0",
     "del": "^6.0.0",
     "gulp": "^4.0.2",
-    "typescript": "^5.2.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }
