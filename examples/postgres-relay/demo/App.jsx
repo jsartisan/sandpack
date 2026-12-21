@@ -2,6 +2,7 @@ import { Sandpack } from "@codesandbox/sandpack-react";
 
 // Where the sandbox should find the relay. The sandbox runs in the visitor's
 // browser, so this must be reachable from the browser (not from Vite's server).
+// Set VITE_RELAY="" to skip the relay (Neon databases only).
 const RELAY = import.meta.env.VITE_RELAY ?? "localhost:8080/v1";
 const RELAY_TOKEN = import.meta.env.VITE_RELAY_TOKEN ?? "";
 const DATABASE_URL =
@@ -13,18 +14,22 @@ import { RELAY, RELAY_TOKEN, DATABASE_URL } from "./config.js";
 
 // Browsers have no TCP sockets, so the driver speaks the Postgres protocol
 // over a WebSocket. The relay turns that WebSocket into a TCP connection.
-neonConfig.wsProxy = (host, port) =>
-  RELAY + "?address=" + host + ":" + port +
-  (RELAY_TOKEN ? "&token=" + encodeURIComponent(RELAY_TOKEN) : "");
-// ws:// for a relay on this machine, wss:// for anything else.
-neonConfig.useSecureWebSocket = !/^(localhost|127\\.0\\.0\\.1)[:/]/.test(RELAY);
-neonConfig.pipelineConnect = false; // plain Postgres uses SCRAM, not cleartext
+// With RELAY empty, the driver uses the database host's own WebSocket
+// endpoint instead, which only Neon databases have.
+if (RELAY) {
+  neonConfig.wsProxy = (host, port) =>
+    RELAY + "?address=" + host + ":" + port +
+    (RELAY_TOKEN ? "&token=" + encodeURIComponent(RELAY_TOKEN) : "");
+  // ws:// for a relay on this machine, wss:// for anything else.
+  neonConfig.useSecureWebSocket = !/^(localhost|127\\.0\\.0\\.1)[:/]/.test(RELAY);
+  neonConfig.pipelineConnect = false; // plain Postgres uses SCRAM, not cleartext
+}
 
 const out = document.getElementById("app");
 const show = (html) => (out.innerHTML = html);
 
 async function main() {
-  show("Connecting through " + RELAY + " ...");
+  show("Connecting through " + (RELAY || "the database's own WebSocket endpoint") + " ...");
   const client = new Client(DATABASE_URL);
   await client.connect();
 
@@ -48,6 +53,8 @@ main().catch((err) => {
   // surfaces as a bare error event with no message.
   const message = err && err.message
     ? err.message
+    : !RELAY
+    ? "Could not open a WebSocket to the database host."
     : "Could not open the WebSocket to the relay at " + RELAY +
       ". Is it running, and does it accept this token and target?";
   show("<pre id='error' style='color:crimson'>" + message + "</pre>");
@@ -60,9 +67,19 @@ export function App() {
       <h1 style={{ fontSize: 20 }}>Postgres from a Sandpack sandbox</h1>
       <p style={{ maxWidth: 720 }}>
         The code on the left runs in the sandbox iframe and queries a real
-        Postgres with <code>@neondatabase/serverless</code>. Its traffic goes
-        over a WebSocket to the relay at <code>{RELAY}</code>, which forwards
-        the bytes to Postgres over TCP.
+        Postgres with <code>@neondatabase/serverless</code>.{" "}
+        {RELAY ? (
+          <>
+            Its traffic goes over a WebSocket to the relay at{" "}
+            <code>{RELAY}</code>, which forwards the bytes to Postgres over
+            TCP.
+          </>
+        ) : (
+          <>
+            No relay is set, so it uses the Neon database's own WebSocket
+            endpoint.
+          </>
+        )}
       </p>
       <Sandpack
         template="vanilla"

@@ -20,9 +20,17 @@
 //   ALLOWED_ORIGINS  comma-separated Origin allowlist; "*" allows any (default "*")
 //   MAX_CONNECTIONS  concurrent connection cap (default 50)
 //   IDLE_TIMEOUT_MS  close connections idle for this long (default 300000)
+//   UPSTREAM_TLS     "off" (default), "require" (encrypt, don't verify the
+//                    certificate) or "verify-full" (encrypt and verify it).
+//                    Hosted Postgres (Neon, Supabase, RDS...) needs TLS. The
+//                    relay negotiates it with the database, so the browser
+//                    side stays plain Postgres inside a (wss://) WebSocket.
+//   UPSTREAM_CA      PEM file of extra CAs to trust with verify-full
 
 import http from "node:http";
 import net from "node:net";
+import tls from "node:tls";
+import { readFileSync } from "node:fs";
 import { timingSafeEqual } from "node:crypto";
 import { WebSocketServer } from "ws";
 
@@ -41,6 +49,14 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? "*")
   .filter(Boolean);
 const MAX_CONNECTIONS = Number(process.env.MAX_CONNECTIONS ?? 50);
 const IDLE_TIMEOUT_MS = Number(process.env.IDLE_TIMEOUT_MS ?? 300_000);
+
+const UPSTREAM_TLS = process.env.UPSTREAM_TLS ?? "off";
+if (!["off", "require", "verify-full"].includes(UPSTREAM_TLS)) {
+  throw new Error(`UPSTREAM_TLS must be off, require or verify-full`);
+}
+const UPSTREAM_CA = process.env.UPSTREAM_CA
+  ? readFileSync(process.env.UPSTREAM_CA)
+  : undefined;
 
 let active = 0;
 
@@ -123,24 +139,59 @@ function pipe(ws, { host, port }, origin) {
   const id = Math.random().toString(36).slice(2, 8);
   log(`[${id}] open -> ${host}:${port} (origin ${origin ?? "none"}, active ${active})`);
 
-  const tcp = net.connect({ host, port });
-  tcp.setNoDelay(true);
-  tcp.setTimeout(IDLE_TIMEOUT_MS);
+  // Client bytes that arrive before the upstream is ready (the driver may
+  // pipeline its startup message) wait here.
+  let upstream = null;
+  const pending = [];
 
-  // The client may pipeline its startup message before TCP is connected;
-  // net.Socket buffers writes until then, so we can write straight away.
   ws.on("message", (data, isBinary) => {
     if (!isBinary) {
       // The Postgres protocol is binary only.
       ws.close(1003, "binary frames only");
       return;
     }
-    tcp.write(data);
+    if (upstream) upstream.write(data);
+    else pending.push(data);
   });
 
-  tcp.on("data", (chunk) => {
-    if (ws.readyState === ws.OPEN) ws.send(chunk, { binary: true });
-  });
+  const tcp = net.connect({ host, port });
+  tcp.setNoDelay(true);
+  tcp.setTimeout(IDLE_TIMEOUT_MS);
+
+  const ready = (socket) => {
+    upstream = socket;
+    upstream.on("data", (chunk) => {
+      if (ws.readyState === ws.OPEN) ws.send(chunk, { binary: true });
+    });
+    for (const data of pending.splice(0)) upstream.write(data);
+  };
+
+  if (UPSTREAM_TLS === "off") {
+    ready(tcp);
+  } else {
+    // Postgres TLS starts in-band: send SSLRequest, expect 'S', then
+    // run the TLS handshake over the same socket.
+    tcp.once("connect", () => {
+      const sslRequest = Buffer.alloc(8);
+      sslRequest.writeInt32BE(8, 0);
+      sslRequest.writeInt32BE(80877103, 4);
+      tcp.write(sslRequest);
+    });
+    tcp.once("data", (reply) => {
+      if (reply[0] !== 0x53 /* 'S' */) {
+        close("database refused TLS");
+        return;
+      }
+      const secure = tls.connect({
+        socket: tcp,
+        servername: net.isIP(host) ? undefined : host,
+        rejectUnauthorized: UPSTREAM_TLS === "verify-full",
+        ca: UPSTREAM_CA,
+      });
+      secure.once("secureConnect", () => ready(secure));
+      secure.on("error", (err) => close(`tls error: ${err.code ?? err.message}`));
+    });
+  }
 
   let closed = false;
   const close = (why) => {
@@ -148,6 +199,7 @@ function pipe(ws, { host, port }, origin) {
     closed = true;
     active--;
     log(`[${id}] close (${why}, active ${active})`);
+    upstream?.destroy();
     tcp.destroy();
     if (ws.readyState === ws.OPEN || ws.readyState === ws.CONNECTING) {
       ws.close(1000);
@@ -166,4 +218,5 @@ server.listen(PORT, HOST, () => {
   log(`allowed targets: ${[...ALLOWED_TARGETS].join(", ")}`);
   log(`token required: ${RELAY_TOKEN ? "yes" : "no"}`);
   log(`allowed origins: ${ALLOWED_ORIGINS.join(", ")}`);
+  log(`upstream TLS: ${UPSTREAM_TLS}`);
 });

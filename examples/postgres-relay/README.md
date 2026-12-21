@@ -60,6 +60,26 @@ neonConfig.useSecureWebSocket = false; // only for ws://localhost; use wss:// ot
 neonConfig.pipelineConnect = false;    // plain Postgres uses SCRAM, not cleartext passwords
 ```
 
+## Hosted Postgres (Supabase, RDS, Railway, Neon...)
+
+Hosted databases require TLS. Run the relay with `UPSTREAM_TLS=verify-full`
+and allowlist the database host:
+
+```bash
+ALLOWED_TARGETS=db.example.com:5432 UPSTREAM_TLS=verify-full RELAY_TOKEN=... npm run relay
+```
+
+The relay sends Postgres's `SSLRequest` and runs the TLS handshake itself, so
+the driver keeps its default `forceDisablePgSSL = true` and needs no
+browser-side TLS library. Put the relay behind `wss://` so the browser-to-relay
+hop is encrypted too. Remove `channel_binding=require` from the connection
+string: channel binding ties SCRAM to the client's TLS session, and here TLS
+ends at the relay.
+
+Neon databases also expose their own WebSocket endpoint. Setting
+`VITE_RELAY=""` makes the demo skip the relay and use it, which is a quick way
+to try the sandbox against a real hosted database without running anything.
+
 ## Relay configuration
 
 | Variable | Default | Meaning |
@@ -70,6 +90,8 @@ neonConfig.pipelineConnect = false;    // plain Postgres uses SCRAM, not clearte
 | `ALLOWED_ORIGINS` | `*` | `Origin` allowlist for the WebSocket handshake |
 | `MAX_CONNECTIONS` | `50` | Concurrent connection cap |
 | `IDLE_TIMEOUT_MS` | `300000` | Close idle connections |
+| `UPSTREAM_TLS` | `off` | `require` or `verify-full` to use TLS from relay to Postgres |
+| `UPSTREAM_CA` | unset | PEM file of extra CAs to trust with `verify-full` |
 
 All checks happen before the WebSocket handshake completes, so a rejected
 client never gets an open socket.
@@ -102,8 +124,9 @@ one.
   least-privilege role, ideally one per visitor, with statement timeouts and
   row limits.
 - **Encrypt off localhost.** Use `wss://` (TLS in front of the relay) for
-  anything but local development. The hop from relay to Postgres should use
-  TLS too when it leaves the machine; this prototype dials plain TCP.
+  anything but local development, and `UPSTREAM_TLS=verify-full` whenever
+  the hop from relay to Postgres leaves the machine. `require` encrypts but
+  does not check the certificate.
 - **Limit abuse.** Cap connections per token or IP, set idle timeouts and
   maximum frame sizes, and log connects and rejections. The prototype has a
   global cap, an idle timeout and a 16 MiB frame limit only.
