@@ -1,4 +1,3 @@
-import { storiesOf } from "@storybook/react";
 import React from "react";
 
 import type { SandpackPredefinedTemplate } from "../";
@@ -12,23 +11,30 @@ import {
 
 import { SANDBOX_TEMPLATES } from ".";
 
-const stories = storiesOf("presets/Template", module);
+export default {
+  title: "presets/Template",
+};
 
-Object.keys(SANDBOX_TEMPLATES).forEach((template) =>
-  stories.add(template, () => {
+export const Template = {
+  args: { template: "react" },
+  argTypes: {
+    template: { control: "select", options: Object.keys(SANDBOX_TEMPLATES) },
+  },
+  render: ({ template }: { template: SandpackPredefinedTemplate }) => {
     const isNodeStatic =
       SANDBOX_TEMPLATES[template].environment === "node" ||
       SANDBOX_TEMPLATES[template].environment === "static";
 
     return (
       <SandpackProvider
+        key={template}
         options={{
           bundlerTimeOut: 90000,
           bundlerURL: isNodeStatic
             ? undefined
             : "https://1-17-1-sandpack.codesandbox.io/",
         }}
-        template={template as SandpackPredefinedTemplate}
+        template={template}
       >
         <SandpackLayout>
           <SandpackFileExplorer />
@@ -41,5 +47,5 @@ Object.keys(SANDBOX_TEMPLATES).forEach((template) =>
         </SandpackLayout>
       </SandpackProvider>
     );
-  }),
-);
+  },
+};

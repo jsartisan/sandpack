@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import * as React from "react";
 
 import {
@@ -40,7 +40,7 @@ export const Component: React.FC = () => (
   </SandpackProvider>
 );
 
-export const Viewport: Story<PreviewProps> = (args) => (
+export const Viewport: StoryFn<PreviewProps> = (args) => (
   <SandpackProvider
     files={{
       "/App.js": code,

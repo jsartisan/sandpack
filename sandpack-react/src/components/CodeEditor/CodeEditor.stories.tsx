@@ -1,5 +1,5 @@
 import { autocompletion, completionKeymap } from "@codemirror/autocomplete";
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import * as React from "react";
 
 import { Sandpack } from "../../";
@@ -15,7 +15,7 @@ export default {
   component: SandpackCodeEditor,
 };
 
-export const Component: Story<CodeEditorProps> = (args) => (
+export const Component: StoryFn<CodeEditorProps> = (args) => (
   <SandpackProvider
     customSetup={{
       entry: "/index.js",
@@ -32,7 +32,7 @@ export const Component: Story<CodeEditorProps> = (args) => (
   </SandpackProvider>
 );
 
-export const ShowTabs: Story<CodeEditorProps> = (args) => (
+export const ShowTabs: StoryFn<CodeEditorProps> = (args) => (
   <SandpackProvider
     customSetup={{
       entry: "/index.js",

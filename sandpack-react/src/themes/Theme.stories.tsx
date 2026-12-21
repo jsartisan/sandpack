@@ -1,4 +1,3 @@
-import { storiesOf } from "@storybook/react";
 import React from "react";
 import { useState } from "react";
 
@@ -6,10 +5,16 @@ import { Sandpack } from "../";
 
 import { SANDPACK_THEMES, defaultLight, defaultDark } from ".";
 
-const stories = storiesOf("presets/Themes", module);
+export default {
+  title: "presets/Themes",
+};
 
-Object.keys(SANDPACK_THEMES).forEach((themeName) =>
-  stories.add(themeName, () => (
+export const Theme = {
+  args: { theme: "light" },
+  argTypes: {
+    theme: { control: "select", options: Object.keys(SANDPACK_THEMES) },
+  },
+  render: ({ theme }: { theme: keyof typeof SANDPACK_THEMES }) => (
     <Sandpack
       options={{
         showLineNumbers: true,
@@ -18,10 +23,10 @@ Object.keys(SANDPACK_THEMES).forEach((themeName) =>
         showTabs: true,
       }}
       template="react"
-      theme={themeName as keyof typeof SANDPACK_THEMES}
+      theme={theme}
     />
-  )),
-);
+  ),
+};
 
 export const ThemeSwitcher = () => {
   const [theme, setTheme] = useState("light");
@@ -45,5 +50,3 @@ export const ThemeSwitcher = () => {
     </div>
   );
 };
-
-stories.add("theme-switcher", () => <ThemeSwitcher />);
