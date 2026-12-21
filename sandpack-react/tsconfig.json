@@ -6,9 +6,6 @@
     "rootDir": "src",
     "types": ["node"],
     "paths": {
-      "@lezer/highlight": [
-        "./node_modules/@lezer/highlight/dist/highlight.d.ts"
-      ],
       "@stitches/core/types/*": ["./node_modules/@stitches/core/types/*"]
     },
     "lib": ["es2015", "es2016", "es2017", "dom"],
