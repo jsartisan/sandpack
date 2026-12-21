@@ -17,7 +17,10 @@ const configs = [
     plugins: [
       typescript({
         tsconfig: "./tsconfig.json",
-        compilerOptions: { declaration: false },
+        compilerOptions: {
+          declaration: false,
+          outDir: "src/inject-scripts/dist",
+        },
       }),
       commonjs(),
       nodeResolve(),

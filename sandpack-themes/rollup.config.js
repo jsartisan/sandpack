@@ -21,7 +21,13 @@ const configBase = {
     },
   ],
 
-  plugins: [typescript({ tsconfig: "./tsconfig.json" })],
+  plugins: [
+    typescript({
+      tsconfig: "./tsconfig.json",
+      // Declarations come from `build:types`; the bundles only need JS.
+      compilerOptions: { declaration: false, outDir: "dist" },
+    }),
+  ],
   external: [...Object.keys(pkg.devDependencies)],
 };
 
