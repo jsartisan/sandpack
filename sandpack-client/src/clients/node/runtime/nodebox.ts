@@ -34,7 +34,7 @@ export const createNodeboxRuntime: NodeRuntimeFactory = ({
         // Nodebox's event type is `Omit<>` of a union, which loses the
         // discriminant, but the payload shape is the same
         emulator.fs.watch(includes, excludes, (event) =>
-          listener(event as NodeRuntimeWatchEvent | undefined)
+          listener(event as NodeRuntimeWatchEvent | undefined),
         ),
     },
 

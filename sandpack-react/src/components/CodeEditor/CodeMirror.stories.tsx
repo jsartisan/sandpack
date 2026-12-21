@@ -1,7 +1,6 @@
 import { python } from "@codemirror/lang-python";
 import { LanguageSupport, StreamLanguage } from "@codemirror/language";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
-import { storiesOf } from "@storybook/react";
 import * as React from "react";
 
 import { SandpackProvider } from "../../contexts/sandpackContext";
@@ -11,22 +10,28 @@ import * as mocks from "./languages-mocks";
 
 import { CodeEditor, SandpackCodeEditor } from "./index";
 
-const stories = storiesOf("components/CodeMirror", module);
+export default {
+  title: "components/CodeMirror",
+};
 
-Object.entries(mocks).forEach(([languageName, mockFile]) =>
-  stories.add(languageName, () => (
+export const Languages = {
+  args: { language: Object.keys(mocks)[0] },
+  argTypes: {
+    language: { control: "select", options: Object.keys(mocks) },
+  },
+  render: ({ language }: { language: keyof typeof mocks }) => (
     <SandpackProvider>
       <CodeEditor
-        code={mockFile}
-        fileType={languageName}
+        code={mocks[language]}
+        fileType={language}
         initMode="immediate"
         showLineNumbers={false}
       />
     </SandpackProvider>
-  ))
-);
+  ),
+};
 
-stories.add("Ready only", () => {
+export const ReadyOnly = () => {
   return (
     <>
       <SandpackProvider
@@ -40,7 +45,7 @@ stories.add("Ready only", () => {
       </SandpackProvider>
     </>
   );
-});
+};
 
 const ReadOnlyEditor = () => {
   const [isReadOnly, setIsReadOnly] = React.useState(false);
@@ -57,7 +62,7 @@ const ReadOnlyEditor = () => {
   );
 };
 
-stories.add("CustomLanguageShell", () => (
+export const CustomLanguageShell = () => (
   <SandpackProvider>
     <CodeEditor
       additionalLanguages={[
@@ -73,9 +78,9 @@ stories.add("CustomLanguageShell", () => (
       showLineNumbers={false}
     />
   </SandpackProvider>
-));
+);
 
-stories.add("CustomLanguagePython", () => (
+export const CustomLanguagePython = () => (
   <SandpackProvider>
     <CodeEditor
       additionalLanguages={[
@@ -91,9 +96,9 @@ stories.add("CustomLanguagePython", () => (
       showLineNumbers={false}
     />
   </SandpackProvider>
-));
+);
 
-stories.add("ShowLineNumber", () => (
+export const ShowLineNumber = () => (
   <SandpackProvider>
     <CodeEditor
       code={`
@@ -110,9 +115,9 @@ stories.add("ShowLineNumber", () => (
       showLineNumbers
     />
   </SandpackProvider>
-));
+);
 
-stories.add("WrapContent", () => (
+export const WrapContent = () => (
   <SandpackProvider>
     <CodeEditor
       code={Array(20).fill("Lorem ipsum").join("")}
@@ -121,9 +126,9 @@ stories.add("WrapContent", () => (
       wrapContent
     />
   </SandpackProvider>
-));
+);
 
-stories.add("Decorators", () => (
+export const Decorators = () => (
   <SandpackProvider>
     <style>
       {`.highlight, .widget {
@@ -148,7 +153,6 @@ export default function List() {
   );
   return <ul>{listItems}</ul>;
 }`}
-      readOnly
       decorators={[
         { className: "highlight", line: 1 },
         { className: "highlight", line: 9 },
@@ -169,13 +173,14 @@ export default function List() {
       ]}
       fileType="jsx"
       initMode="immediate"
+      readOnly
     />
   </SandpackProvider>
-));
+);
 
 type Decorators = Array<{ className: string; line: number }>;
 
-stories.add("DecoratorsDynamic", () => {
+export const DecoratorsDynamic = () => {
   const [decorators, setDecorators] = React.useState<Decorators>([]);
   const [file, setFile] = React.useState(`const people = [{
   id: 0,
@@ -222,4 +227,4 @@ export default function List() {
       />
     </SandpackProvider>
   );
-});
+};

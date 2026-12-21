@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
 import { renderHook, act } from "@testing-library/react";
@@ -12,7 +12,7 @@ import type { UseClientOperations } from "./useClient";
 const getAmountOfListener = (
   instance: UseClientOperations,
   name = "client-id",
-  ignoreGlobalListener = false
+  ignoreGlobalListener = false,
 ): number => {
   return (
     Object.keys(instance.clients[name].iframeProtocol.channelListeners).length -
@@ -25,13 +25,13 @@ describe(useClient, () => {
   describe("listeners", () => {
     it("sets a listener, but the client hasn't been created yet - no global listener", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
 
       const operations = result.current[1];
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock, "client-id");
       });
@@ -40,7 +40,7 @@ describe(useClient, () => {
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
 
         await operations.runSandpack();
@@ -49,13 +49,13 @@ describe(useClient, () => {
       // Expect: one pending unsubscribe function
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(1);
 
       // Expect: no global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(0);
 
       // Expect: one client
@@ -64,13 +64,13 @@ describe(useClient, () => {
 
     it("sets a listener, but the client hasn't been created yet - global listener", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
 
       const operations = result.current[1];
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock /* , no client-id */);
       });
@@ -79,7 +79,7 @@ describe(useClient, () => {
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
         await operations.runSandpack();
       });
@@ -87,13 +87,13 @@ describe(useClient, () => {
       // Expect: one pending unsubscribe function
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(1);
 
       // Expect: no global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(1);
 
       // Expect: one listener in the client
@@ -102,7 +102,7 @@ describe(useClient, () => {
 
     it("set a listener, but the client has already been created - no global listener", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
@@ -110,7 +110,7 @@ describe(useClient, () => {
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
         await operations.runSandpack();
       });
@@ -118,17 +118,17 @@ describe(useClient, () => {
       // Expect: no pending unsubscribe function
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(0);
 
       // Expect: no global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock, "client-id");
       });
@@ -136,13 +136,13 @@ describe(useClient, () => {
       // Expect: no pending unsubscribe function
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(0);
 
       // Expect: no global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(0);
 
       // Expect: one listener in the client
@@ -151,7 +151,7 @@ describe(useClient, () => {
 
     it("set a listener, but the client has already been created - global listener", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
@@ -159,7 +159,7 @@ describe(useClient, () => {
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
 
         await operations.runSandpack();
@@ -168,17 +168,17 @@ describe(useClient, () => {
       // Expect: no pending unsubscribe function
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(0);
 
       // Expect: no global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         operations.addListener(mock /* , no client-id */);
       });
@@ -186,13 +186,13 @@ describe(useClient, () => {
       // Expect: no pending unsubscribe function, because it's a global
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(0);
 
       // Expect: one global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(1);
 
       // Expect: one listener in the client
@@ -201,13 +201,13 @@ describe(useClient, () => {
 
     it("sets a new listener, and then create one more client", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       // Act: Add listener
       act(() => {
-        const mock = jest.fn();
+        const mock = vi.fn();
         operations.addListener(mock, "client-id");
       });
 
@@ -215,7 +215,7 @@ describe(useClient, () => {
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
         await operations.runSandpack();
       });
@@ -223,13 +223,13 @@ describe(useClient, () => {
       // Expect: one pending unsubscribe function
       expect(
         Object.keys(
-          operations.unsubscribeClientListenersRef.current["client-id"]
-        ).length
+          operations.unsubscribeClientListenersRef.current["client-id"],
+        ).length,
       ).toBe(1);
 
       // Expect: no global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(0);
 
       // Expect: one listener in the client
@@ -237,13 +237,13 @@ describe(useClient, () => {
 
       // Act: Add one more listener
       act(() => {
-        const anotherMock = jest.fn();
+        const anotherMock = vi.fn();
         operations.addListener(anotherMock /* , no client-id */);
       });
 
       // Expect: one global listener
       expect(
-        Object.keys(operations.queuedListenersRef.current.global).length
+        Object.keys(operations.queuedListenersRef.current.global).length,
       ).toBe(1);
 
       // Expect: two listener in the client
@@ -252,18 +252,18 @@ describe(useClient, () => {
 
     it("unsubscribes only from the assigned client id", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
 
         await operations.runSandpack();
@@ -275,7 +275,7 @@ describe(useClient, () => {
 
       // Add listeners
       act(() => {
-        operations.addListener(jest.fn(), "client-1");
+        operations.addListener(vi.fn(), "client-1");
       });
 
       // Add listener only to the client-1
@@ -283,7 +283,7 @@ describe(useClient, () => {
       expect(getAmountOfListener(operations, "client-2", true)).toBe(0);
 
       act(() => {
-        operations.addListener(jest.fn(), "client-2");
+        operations.addListener(vi.fn(), "client-2");
       });
 
       // Then add a new listener to client-2
@@ -293,28 +293,28 @@ describe(useClient, () => {
 
     it("doesn't trigger global unsubscribe", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
 
         await operations.runSandpack();
       });
 
       act(() => {
-        operations.addListener(jest.fn());
-        operations.addListener(jest.fn());
+        operations.addListener(vi.fn());
+        operations.addListener(vi.fn());
       });
-      const unsubscribe = operations.addListener(jest.fn());
+      const unsubscribe = operations.addListener(vi.fn());
 
       expect(getAmountOfListener(operations, "client-1")).toBe(3);
       expect(getAmountOfListener(operations, "client-2", true)).toBe(3);
@@ -327,23 +327,23 @@ describe(useClient, () => {
 
     it("unsubscribe all the listeners from a specific client when it unmonts", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
 
-        operations.addListener(jest.fn());
-        operations.addListener(jest.fn());
-        operations.addListener(jest.fn());
+        operations.addListener(vi.fn());
+        operations.addListener(vi.fn());
+        operations.addListener(vi.fn());
 
         await operations.runSandpack();
       });
@@ -363,7 +363,7 @@ describe(useClient, () => {
   describe("status", () => {
     it("returns the initial state", () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const state = result.current[0];
 
@@ -372,7 +372,7 @@ describe(useClient, () => {
 
     it("returns the initial state, after register a bundler", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
 
       const operations = result.current[1];
@@ -380,7 +380,7 @@ describe(useClient, () => {
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
       });
 
@@ -389,14 +389,14 @@ describe(useClient, () => {
 
     it("returns the running state, after init client", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
 
         await operations.runSandpack();
@@ -407,14 +407,14 @@ describe(useClient, () => {
 
     it("returns the idle state, after unmounting client", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
 
         await operations.runSandpack();
@@ -431,18 +431,18 @@ describe(useClient, () => {
 
     it("keeps running if it unmounts a client and there's still another one running", async () => {
       const { result } = renderHook(() =>
-        useClient({}, getSandpackStateFromProps({}))
+        useClient({}, getSandpackStateFromProps({})),
       );
       const operations = result.current[1];
 
       await act(async () => {
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await operations.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
 
         await operations.runSandpack();

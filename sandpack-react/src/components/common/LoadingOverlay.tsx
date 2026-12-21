@@ -61,7 +61,7 @@ export const LoadingOverlay: React.FC<
   const { logs: stdoutData } = useSandpackShellStdout({ clientId });
 
   React.useEffect(() => {
-    let timer: NodeJS.Timer;
+    let timer: ReturnType<typeof setTimeout>;
     if (progressMessage?.includes("Running")) {
       timer = setTimeout(() => {
         setShouldShowStdout(true);

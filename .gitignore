@@ -109,3 +109,9 @@ dist
 
 # Vscode
 .vscode
+
+# Turborepo
+.turbo
+
+# Storybook
+storybook-static

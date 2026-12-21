@@ -20,7 +20,7 @@ const scripts = [
 export const injectScriptToIframe = (
   runtime: NodeRuntime,
   iframe: HTMLIFrameElement,
-  channelId: string
+  channelId: string,
 ): void => {
   scripts.forEach(({ code, id }) => {
     runtime.injectScript(iframe, {

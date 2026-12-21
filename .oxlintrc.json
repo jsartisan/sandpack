@@ -1,0 +1,268 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "vitest"],
+  "categories": {
+    "correctness": "off"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    "**/dist/",
+    "**/esm/",
+    "**/sandpack/",
+    "**/node_modules/",
+    "**/file-resolver-protocol.ts",
+    "sandpack-client/src/clients/node/inject-scripts/dist/",
+    "sandpack-client/src/inject-scripts/dist/",
+    "website/",
+    "examples/",
+    ".agents/",
+    "**/*.{js,cjs,mjs}"
+  ],
+  "rules": {
+    "constructor-super": "error",
+    "for-direction": "error",
+    "getter-return": "error",
+    "no-async-promise-executor": "error",
+    "no-case-declarations": "error",
+    "no-class-assign": "error",
+    "no-compare-neg-zero": "error",
+    "no-cond-assign": "error",
+    "no-const-assign": "error",
+    "no-constant-binary-expression": "error",
+    "no-constant-condition": "error",
+    "no-control-regex": "error",
+    "no-debugger": "error",
+    "no-delete-var": "error",
+    "no-dupe-class-members": "error",
+    "no-dupe-else-if": "error",
+    "no-dupe-keys": "error",
+    "no-duplicate-case": "error",
+    "no-empty": "error",
+    "no-empty-character-class": "error",
+    "no-empty-pattern": "error",
+    "no-empty-static-block": "error",
+    "no-ex-assign": "error",
+    "no-extra-boolean-cast": "error",
+    "no-fallthrough": "error",
+    "no-func-assign": "error",
+    "no-global-assign": "error",
+    "no-import-assign": "error",
+    "no-invalid-regexp": "error",
+    "no-irregular-whitespace": "error",
+    "no-loss-of-precision": "error",
+    "no-misleading-character-class": "error",
+    "no-new-native-nonconstructor": "error",
+    "no-nonoctal-decimal-escape": "error",
+    "no-obj-calls": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "no-self-assign": "error",
+    "no-setter-return": "error",
+    "no-shadow-restricted-names": "error",
+    "no-sparse-arrays": "error",
+    "no-this-before-super": "error",
+    "no-unreachable": "error",
+    "no-unsafe-finally": "error",
+    "no-unsafe-negation": "error",
+    "no-unsafe-optional-chaining": "error",
+    "no-unused-labels": "error",
+    "no-unused-private-class-members": "error",
+    "no-unused-vars": "error",
+    "no-useless-backreference": "error",
+    "no-useless-catch": "error",
+    "no-useless-escape": "error",
+    "no-with": "error",
+    "require-yield": "error",
+    "use-isnan": "error",
+    "valid-typeof": "error",
+    "no-array-constructor": "error",
+    "no-unused-expressions": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-this-alias": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+      "rules": {
+        "constructor-super": "off",
+        "getter-return": "off",
+        "no-class-assign": "off",
+        "no-const-assign": "off",
+        "no-dupe-class-members": "off",
+        "no-dupe-keys": "off",
+        "no-func-assign": "off",
+        "no-import-assign": "off",
+        "no-new-native-nonconstructor": "off",
+        "no-obj-calls": "off",
+        "no-redeclare": "off",
+        "no-setter-return": "off",
+        "no-this-before-super": "off",
+        "no-unreachable": "off",
+        "no-unsafe-negation": "off",
+        "no-var": "error",
+        "no-with": "off",
+        "prefer-const": "error",
+        "prefer-rest-params": "error",
+        "prefer-spread": "error"
+      }
+    },
+    {
+      "files": ["**/*.{ts,tsx}"],
+      "rules": {
+        "react/jsx-no-comment-textnodes": "warn",
+        "react/jsx-no-duplicate-props": "warn",
+        "react/jsx-no-target-blank": "warn",
+        "react/jsx-no-undef": "error",
+        "react/jsx-pascal-case": [
+          "warn",
+          {
+            "allowAllCaps": true,
+            "ignore": []
+          }
+        ],
+        "react/no-danger-with-children": "warn",
+        "react/no-direct-mutation-state": "warn",
+        "react/no-is-mounted": "warn",
+        "react/style-prop-object": "warn",
+        "jsx-a11y/alt-text": "warn",
+        "jsx-a11y/anchor-has-content": "warn",
+        "jsx-a11y/anchor-is-valid": [
+          "warn",
+          {
+            "aspects": ["noHref", "invalidHref"]
+          }
+        ],
+        "jsx-a11y/aria-activedescendant-has-tabindex": "warn",
+        "jsx-a11y/aria-props": "warn",
+        "jsx-a11y/aria-proptypes": "warn",
+        "jsx-a11y/aria-role": [
+          "warn",
+          {
+            "ignoreNonDOM": true
+          }
+        ],
+        "jsx-a11y/aria-unsupported-elements": "warn",
+        "jsx-a11y/heading-has-content": "warn",
+        "jsx-a11y/iframe-has-title": "warn",
+        "jsx-a11y/img-redundant-alt": "warn",
+        "jsx-a11y/no-access-key": "warn",
+        "jsx-a11y/no-distracting-elements": "warn",
+        "jsx-a11y/no-redundant-roles": "warn",
+        "jsx-a11y/role-has-required-aria-props": "warn",
+        "jsx-a11y/role-supports-aria-props": "warn",
+        "jsx-a11y/scope": "warn",
+        "no-console": [
+          "error",
+          {
+            "allow": ["error", "warn"]
+          }
+        ],
+        "react/jsx-boolean-value": "error",
+        "no-unused-vars": [
+          "error",
+          {
+            "args": "none",
+            "caughtErrors": "none",
+            "ignoreRestSiblings": true
+          }
+        ],
+        "no-empty-function": "error",
+        "import/first": "error",
+        "import/no-amd": "error",
+        "import/no-anonymous-default-export": "warn",
+        "import/no-webpack-loader-syntax": "error",
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "warn",
+        "typescript/explicit-module-boundary-types": "off",
+        "typescript/explicit-function-return-type": "off",
+        "typescript/consistent-type-definitions": ["error", "interface"],
+        "typescript/consistent-indexed-object-style": "error",
+        "typescript/consistent-type-imports": [
+          "error",
+          {
+            "prefer": "type-imports"
+          }
+        ],
+        "typescript/array-type": [
+          "error",
+          {
+            "default": "array-simple"
+          }
+        ],
+        "react-js/no-typos": "error",
+        "react-js/require-render-return": "error",
+        "react-js/jsx-sort-props": [
+          "error",
+          {
+            "ignoreCase": true,
+            "reservedFirst": true,
+            "shorthandLast": true
+          }
+        ],
+        "import-js/order": [
+          "error",
+          {
+            "groups": ["builtin", "external", "parent", "sibling"],
+            "newlines-between": "always",
+            "alphabetize": {
+              "order": "asc"
+            }
+          }
+        ],
+        "sandpack/pascal-case-types": "error"
+      },
+      "plugins": ["react", "import", "jsx-a11y"],
+      "env": {
+        "browser": true,
+        "node": true
+      },
+      "jsPlugins": [
+        {
+          "name": "react-js",
+          "specifier": "eslint-plugin-react"
+        },
+        {
+          "name": "import-js",
+          "specifier": "eslint-plugin-import-x"
+        },
+        "./scripts/oxlint/type-names.mjs"
+      ]
+    },
+    {
+      "files": ["sandpack-react/**"],
+      "rules": {
+        "import/no-anonymous-default-export": "off"
+      },
+      "plugins": ["import"]
+    },
+    {
+      "files": ["**/*.test.{ts,tsx}", "**/test-setup.ts"],
+      "env": {
+        "vitest": true
+      }
+    }
+  ],
+  "settings": {
+    "react": {
+      "version": "19.0"
+    }
+  }
+}

@@ -1,15 +1,14 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 import { act, render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import React from "react";
 
 import { SandpackProvider } from "../../contexts/sandpackContext";
 import { SandpackCodeEditor } from "../CodeEditor";
 
 describe("FileTabs", () => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 
   it("doesn't have duplicate filename", () => {
     render(
@@ -22,11 +21,11 @@ describe("FileTabs", () => {
         template="react"
       >
         <SandpackCodeEditor />
-      </SandpackProvider>
+      </SandpackProvider>,
     );
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     const buttons = screen.getAllByRole("tab");
@@ -49,11 +48,11 @@ describe("FileTabs", () => {
         template="react"
       >
         <SandpackCodeEditor />
-      </SandpackProvider>
+      </SandpackProvider>,
     );
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     const buttons = screen.getAllByRole("tab");

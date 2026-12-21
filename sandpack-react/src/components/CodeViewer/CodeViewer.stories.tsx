@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import * as React from "react";
 
 import { SandpackProvider } from "../../contexts/sandpackContext";
@@ -12,7 +12,7 @@ export default {
   component: SandpackCodeViewer,
 };
 
-export const Component: Story<CodeViewerProps> = () => (
+export const Component: StoryFn<CodeViewerProps> = () => (
   <SandpackProvider>
     <SandpackThemeProvider>
       <SandpackCodeViewer showTabs={false} />
@@ -20,7 +20,7 @@ export const Component: Story<CodeViewerProps> = () => (
   </SandpackProvider>
 );
 
-export const ShowTabs: Story<CodeViewerProps> = () => (
+export const ShowTabs: StoryFn<CodeViewerProps> = () => (
   <SandpackProvider>
     <SandpackThemeProvider>
       <SandpackCodeViewer showTabs />
@@ -28,7 +28,7 @@ export const ShowTabs: Story<CodeViewerProps> = () => (
   </SandpackProvider>
 );
 
-export const showLineNumbers: Story<CodeViewerProps> = () => (
+export const showLineNumbers: StoryFn<CodeViewerProps> = () => (
   <SandpackProvider>
     <SandpackThemeProvider>
       <SandpackCodeViewer showTabs={false} showLineNumbers />

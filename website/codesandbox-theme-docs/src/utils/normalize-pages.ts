@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import type { PageMapItem } from "nextra";
-import type { Folder, MdxFile } from "nextra";
+import type { PageMapItem } from "nextra/types";
+import type { Folder, MdxFile } from "nextra/types";
 
 import { DEFAULT_PAGE_THEME } from "../constants";
 import type { PageTheme } from "../types";

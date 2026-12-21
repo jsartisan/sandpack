@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 import { renderHook, act } from "@testing-library/react";
 import React from "react";
@@ -9,7 +9,7 @@ import { REACT_TEMPLATE, useSandpack } from "..";
 
 import { SandpackProvider } from "./sandpackContext";
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 const createContext = async (): Promise<{ current: UseSandpack }> => {
   const wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -28,7 +28,7 @@ const getAmountOfListener = (
   /* eslint-disable @typescript-eslint/no-explicit-any */
   instance: any,
   name = "client-id",
-  ignoreGlobalListener = false
+  ignoreGlobalListener = false,
 ): number => {
   return (
     Object.keys(instance.sandpack.clients[name].iframeProtocol.channelListeners)
@@ -48,7 +48,7 @@ describe(SandpackProvider, () => {
       });
 
       expect(instance.current.sandpack.files["/new-file.js"].code).toBe(
-        "new-content"
+        "new-content",
       );
     });
 
@@ -210,7 +210,7 @@ describe(SandpackProvider, () => {
       act(() => {
         instance.current.sandpack.updateFile(
           "/App.js",
-          REACT_TEMPLATE["files"]["/App.js"].code
+          REACT_TEMPLATE["files"]["/App.js"].code,
         );
       });
 
@@ -223,7 +223,7 @@ describe(SandpackProvider, () => {
       const instance = await createContext();
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock, "client-id");
       });
@@ -232,7 +232,7 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
       });
 
@@ -241,14 +241,14 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(1);
 
       // Expect: no global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(0);
 
       // Expect: one client
@@ -266,7 +266,7 @@ describe(SandpackProvider, () => {
       const instance = await createContext();
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock /* , no client-id */);
       });
@@ -275,7 +275,7 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
       });
 
@@ -284,14 +284,14 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(1);
 
       // Expect: no global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(1);
 
       // Expect: one listener in the client
@@ -305,7 +305,7 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
       });
 
@@ -314,18 +314,18 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(0);
 
       // Expect: no global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock, "client-id");
       });
@@ -335,14 +335,14 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(0);
 
       // Expect: no global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(0);
 
       // Expect: one listener in the client
@@ -356,7 +356,7 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
       });
 
@@ -365,18 +365,18 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(0);
 
       // Expect: no global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(0);
 
       // Act: Add listener
-      const mock = jest.fn();
+      const mock = vi.fn();
       act(() => {
         instance.current.listen(mock /* , no client-id */);
       });
@@ -386,14 +386,14 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(0);
 
       // Expect: one global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(1);
 
       // Expect: one listener in the client
@@ -405,7 +405,7 @@ describe(SandpackProvider, () => {
 
       // Act: Add listener
       act(() => {
-        const mock = jest.fn();
+        const mock = vi.fn();
         instance.current.listen(mock, "client-id");
       });
 
@@ -413,7 +413,7 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-id"
+          "client-id",
         );
       });
 
@@ -422,14 +422,14 @@ describe(SandpackProvider, () => {
         Object.keys(
           instance.current.sandpack.unsubscribeClientListenersRef.current[
             "client-id"
-          ]
-        ).length
+          ],
+        ).length,
       ).toBe(1);
 
       // Expect: no global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(0);
 
       // Expect: one listener in the client
@@ -437,14 +437,14 @@ describe(SandpackProvider, () => {
 
       // Act: Add one more listener
       act(() => {
-        const anotherMock = jest.fn();
+        const anotherMock = vi.fn();
         instance.current.listen(anotherMock /* , no client-id */);
       });
 
       // Expect: one global listener
       expect(
         Object.keys(instance.current.sandpack.queuedListenersRef.current.global)
-          .length
+          .length,
       ).toBe(1);
 
       // Expect: two listener in the client
@@ -457,11 +457,11 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
       });
 
@@ -471,12 +471,9 @@ describe(SandpackProvider, () => {
 
       // Add listeners
       act(() => {
-        instance.current.listen(jest.fn(), "client-1");
+        instance.current.listen(vi.fn(), "client-1");
       });
-      const unsubscribeClientTwo = instance.current.listen(
-        jest.fn(),
-        "client-2"
-      );
+      const unsubscribeClientTwo = instance.current.listen(vi.fn(), "client-2");
 
       expect(getAmountOfListener(instance.current, "client-1")).toBe(1);
       expect(getAmountOfListener(instance.current, "client-2", true)).toBe(1);
@@ -493,19 +490,19 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
       });
 
       act(() => {
-        instance.current.listen(jest.fn());
-        instance.current.listen(jest.fn());
+        instance.current.listen(vi.fn());
+        instance.current.listen(vi.fn());
       });
-      const unsubscribe = instance.current.listen(jest.fn());
+      const unsubscribe = instance.current.listen(vi.fn());
 
       expect(getAmountOfListener(instance.current, "client-1")).toBe(3);
       expect(getAmountOfListener(instance.current, "client-2", true)).toBe(3);
@@ -521,16 +518,16 @@ describe(SandpackProvider, () => {
       await act(async () => {
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-1"
+          "client-1",
         );
         await instance.current.sandpack.registerBundler(
           document.createElement("iframe"),
-          "client-2"
+          "client-2",
         );
 
-        instance.current.listen(jest.fn());
-        instance.current.listen(jest.fn());
-        instance.current.listen(jest.fn());
+        instance.current.listen(vi.fn());
+        instance.current.listen(vi.fn());
+        instance.current.listen(vi.fn());
       });
 
       expect(getAmountOfListener(instance.current, "client-1")).toBe(3);

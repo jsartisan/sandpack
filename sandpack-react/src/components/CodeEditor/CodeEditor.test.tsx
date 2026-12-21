@@ -1,8 +1,7 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 import { act, render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import React from "react";
 
 import { SandpackProvider } from "../../";
@@ -10,17 +9,17 @@ import { SandpackProvider } from "../../";
 import { SandpackCodeEditor } from ".";
 
 describe("read-only", () => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 
   it("should render the read-only flag", () => {
     render(
       <SandpackProvider>
         <SandpackCodeEditor readOnly />
-      </SandpackProvider>
+      </SandpackProvider>,
     );
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     const readOnlyFlag = screen.getByTestId("read-only");
@@ -31,11 +30,11 @@ describe("read-only", () => {
     render(
       <SandpackProvider>
         <SandpackCodeEditor showReadOnly={false} readOnly />
-      </SandpackProvider>
+      </SandpackProvider>,
     );
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     expect(screen.queryByTestId("read-only")).not.toBeInTheDocument();

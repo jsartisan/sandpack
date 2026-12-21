@@ -19,7 +19,7 @@ export const useSandpackShellStdout = ({
   reset: () => void;
 } => {
   const [logs, setLogs] = React.useState<Array<{ id: string; data: string }>>(
-    []
+    [],
   );
   const { listen } = useSandpack();
 

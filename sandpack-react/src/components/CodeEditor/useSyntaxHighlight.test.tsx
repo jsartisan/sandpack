@@ -1,11 +1,10 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 import { python } from "@codemirror/lang-python";
 import { LanguageSupport, StreamLanguage } from "@codemirror/language";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { render } from "@testing-library/react";
-import "@testing-library/jest-dom";
 import React from "react";
 
 import { defaultLight } from "../../themes";
@@ -38,11 +37,11 @@ describe(useSyntaxHighlight, () => {
       const languageExtension = getLanguageFromFile(
         "",
         fileType,
-        additionalLanguages
+        additionalLanguages,
       );
       const langSupport = getCodeMirrorLanguage(
         languageExtension,
-        additionalLanguages
+        additionalLanguages,
       );
 
       const reactElements = useSyntaxHighlight({

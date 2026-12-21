@@ -1,17 +1,21 @@
 import { createNodeboxRuntime } from "./nodebox";
 
-const mockGetByShellId = jest.fn();
-const mockWatch = jest.fn();
+const { mockGetByShellId, mockWatch } = vi.hoisted(() => ({
+  mockGetByShellId: vi.fn(),
+  mockWatch: vi.fn(),
+}));
 
-jest.mock("@codesandbox/nodebox", () => ({
+vi.mock("@codesandbox/nodebox", () => ({
   INJECT_MESSAGE_TYPE: "INJECT_AND_INVOKE",
   PREVIEW_LOADED_MESSAGE_TYPE: "PREVIEW_LOADED",
-  Nodebox: jest.fn().mockImplementation(() => ({
-    connect: jest.fn(),
-    fs: { watch: mockWatch },
-    shell: { create: jest.fn() },
-    preview: { getByShellId: mockGetByShellId },
-  })),
+  Nodebox: vi.fn(function () {
+    return {
+      connect: vi.fn(),
+      fs: { watch: mockWatch },
+      shell: { create: vi.fn() },
+      preview: { getByShellId: mockGetByShellId },
+    };
+  }),
 }));
 
 const createRuntime = () =>
@@ -26,7 +30,7 @@ describe(createNodeboxRuntime, () => {
     });
 
     await expect(
-      createRuntime().preview.getUrlByProcessId("shell-1")
+      createRuntime().preview.getUrlByProcessId("shell-1"),
     ).resolves.toBe("https://preview.test");
     expect(mockGetByShellId).toHaveBeenCalledWith("shell-1");
   });
@@ -35,7 +39,7 @@ describe(createNodeboxRuntime, () => {
     const runtime = createRuntime();
 
     expect(runtime.isPreviewLoadedMessage({ type: "PREVIEW_LOADED" })).toBe(
-      true
+      true,
     );
     expect(runtime.isPreviewLoadedMessage({ type: "urlchange" })).toBe(false);
     expect(runtime.isPreviewLoadedMessage(null)).toBe(false);
@@ -43,7 +47,7 @@ describe(createNodeboxRuntime, () => {
   });
 
   it("posts inject messages to the preview iframe", () => {
-    const postMessage = jest.fn();
+    const postMessage = vi.fn();
     const iframe = { contentWindow: { postMessage } } as never;
 
     createRuntime().injectScript(iframe, {
@@ -59,15 +63,15 @@ describe(createNodeboxRuntime, () => {
         code: "exports.activate = () => {}",
         scope: { channelId: "abc" },
       },
-      "*"
+      "*",
     );
   });
 
   it("forwards file system watch events", async () => {
-    const listener = jest.fn();
+    const listener = vi.fn();
     mockWatch.mockImplementation((_includes, _excludes, cb) => {
       cb({ type: "change", path: "/index.js" });
-      return Promise.resolve({ dispose: jest.fn() });
+      return Promise.resolve({ dispose: vi.fn() });
     });
 
     await createRuntime().fs.watch(["*"], ["node_modules"], listener);
@@ -75,7 +79,7 @@ describe(createNodeboxRuntime, () => {
     expect(mockWatch).toHaveBeenCalledWith(
       ["*"],
       ["node_modules"],
-      expect.any(Function)
+      expect.any(Function),
     );
     expect(listener).toHaveBeenCalledWith({
       type: "change",

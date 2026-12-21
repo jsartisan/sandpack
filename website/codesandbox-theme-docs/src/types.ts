@@ -1,7 +1,7 @@
 /* eslint typescript-sort-keys/interface: error */
 import type { NextSeoProps } from "next-seo";
 import type { ThemeProviderProps } from "next-themes/dist/types";
-import type { PageOpts } from "nextra";
+import type { PageOpts } from "nextra/types";
 import type { FC, ReactNode } from "react";
 
 import type { NavBarProps } from "./components/navbar";

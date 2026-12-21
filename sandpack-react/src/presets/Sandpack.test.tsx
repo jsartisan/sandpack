@@ -1,17 +1,12 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment jsdom
  */
 
-/* eslint-disable @typescript-eslint/no-var-requires */
 import React from "react";
 import { renderToString } from "react-dom/server";
 
 import { Sandpack } from "../";
 import { editorClassName } from "../components/CodeEditor/styles";
-
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-global.document = { self: window };
 
 describe("Sandpack", () => {
   it("renders on a server without crashing", () => {
@@ -22,37 +17,29 @@ describe("Sandpack", () => {
 });
 
 describe("getSandpackCssText", () => {
-  it.skip("should return only the essential style", () => {
-    let sandpackModule = null;
-    let renderToString = null;
-
+  it.skip("should return only the essential style", async () => {
     const componentClassName = editorClassName().className;
 
-    jest.isolateModules(() => {
-      sandpackModule = require("../");
-      renderToString = require("react-dom/server").renderToString;
-    });
+    vi.resetModules();
+    const sandpackModule = await import("../");
+    const { renderToString } = await import("react-dom/server");
 
     const { getSandpackCssText, SandpackProvider } = sandpackModule;
 
     renderToString(
       <SandpackProvider>
         <div />
-      </SandpackProvider>
+      </SandpackProvider>,
     );
 
     expect(getSandpackCssText().length).toBe(4600);
     expect(getSandpackCssText()).not.toContain(componentClassName);
   });
 
-  it.skip("should return the essential style + the component style", () => {
-    let sandpackModule = null;
-    let renderToString = null;
-
-    jest.isolateModules(() => {
-      sandpackModule = require("../");
-      renderToString = require("react-dom/server").renderToString;
-    });
+  it.skip("should return the essential style + the component style", async () => {
+    vi.resetModules();
+    const sandpackModule = await import("../");
+    const { renderToString } = await import("react-dom/server");
 
     const { SandpackProvider, SandpackCodeEditor, getSandpackCssText } =
       sandpackModule;
@@ -62,20 +49,16 @@ describe("getSandpackCssText", () => {
     renderToString(
       <SandpackProvider>
         <SandpackCodeEditor />
-      </SandpackProvider>
+      </SandpackProvider>,
     );
 
     expect(getSandpackCssText()).toContain(componentClassName);
   });
 
-  it.skip("should not duplicate the component CSS if there'is more than one component", () => {
-    let sandpackModule = null;
-    let renderToString = null;
-
-    jest.isolateModules(() => {
-      sandpackModule = require("../");
-      renderToString = require("react-dom/server").renderToString;
-    });
+  it.skip("should not duplicate the component CSS if there'is more than one component", async () => {
+    vi.resetModules();
+    const sandpackModule = await import("../");
+    const { renderToString } = await import("react-dom/server");
 
     const componentClassName = editorClassName().className;
     const { SandpackProvider, SandpackCodeEditor, getSandpackCssText } =
@@ -91,21 +74,17 @@ describe("getSandpackCssText", () => {
         <SandpackProvider>
           <SandpackCodeEditor />
         </SandpackProvider>
-      </>
+      </>,
     );
 
     const selector = new RegExp(`${componentClassName}{`, "gm");
     expect(getSandpackCssText().match(selector).length).toBe(1);
   });
 
-  it.skip("should not duplicate the CSS if two Sandpack has the same theme", () => {
-    let sandpackModule = null;
-    let renderToString = null;
-
-    jest.isolateModules(() => {
-      sandpackModule = require("../");
-      renderToString = require("react-dom/server").renderToString;
-    });
+  it.skip("should not duplicate the CSS if two Sandpack has the same theme", async () => {
+    vi.resetModules();
+    const sandpackModule = await import("../");
+    const { renderToString } = await import("react-dom/server");
 
     const { Sandpack, getSandpackCssText } = sandpackModule;
 
@@ -113,21 +92,17 @@ describe("getSandpackCssText", () => {
       <>
         <Sandpack theme="light" />
         <Sandpack theme="light" />
-      </>
+      </>,
     );
 
     expect(getSandpackCssText()).toContain("--sxs{--sxs:0 light}");
     expect(getSandpackCssText().match(/--sp-colors-surface1:/g).length).toBe(1);
   });
 
-  it.skip("should only include the new theme variables if a theme is different", () => {
-    let sandpackModule = null;
-    let renderToString = null;
-
-    jest.isolateModules(() => {
-      sandpackModule = require("../");
-      renderToString = require("react-dom/server").renderToString;
-    });
+  it.skip("should only include the new theme variables if a theme is different", async () => {
+    vi.resetModules();
+    const sandpackModule = await import("../");
+    const { renderToString } = await import("react-dom/server");
 
     const { Sandpack, getSandpackCssText } = sandpackModule;
 
@@ -135,7 +110,7 @@ describe("getSandpackCssText", () => {
       <>
         <Sandpack theme="light" />
         <Sandpack theme="dark" />
-      </>
+      </>,
     );
 
     expect(getSandpackCssText()).toContain("--sxs{--sxs:0 light dark}");

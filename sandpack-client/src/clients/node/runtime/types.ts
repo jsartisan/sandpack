@@ -47,17 +47,17 @@ export interface NodeRuntimeFileSystem {
   writeFile(
     path: string,
     content: NodeRuntimeFileContent,
-    options?: { recursive?: boolean }
+    options?: { recursive?: boolean },
   ): Promise<void>;
   stat(path: string): Promise<NodeRuntimeFileStats>;
   rm(
     path: string,
-    options?: { recursive?: boolean; force?: boolean }
+    options?: { recursive?: boolean; force?: boolean },
   ): Promise<void>;
   watch(
     includes: string[],
     excludes: string[],
-    listener: (event?: NodeRuntimeWatchEvent) => void
+    listener: (event?: NodeRuntimeWatchEvent) => void,
   ): Promise<unknown>;
 }
 
@@ -72,15 +72,15 @@ export interface NodeRuntimeProcess {
   runCommand(
     command: string,
     args: string[],
-    options?: NodeRuntimeCommandOptions
+    options?: NodeRuntimeCommandOptions,
   ): Promise<{ id: string }>;
   on(
     event: "exit",
-    listener: (exitCode: number, error?: { message: string }) => void
+    listener: (exitCode: number, error?: { message: string }) => void,
   ): Promise<void>;
   on(
     event: "progress",
-    listener: (status: NodeRuntimeProgress) => void
+    listener: (status: NodeRuntimeProgress) => void,
   ): Promise<void>;
   kill(): Promise<void>;
 }
@@ -112,7 +112,7 @@ export interface NodeRuntime {
   /** Run a script inside a preview iframe */
   injectScript(
     iframe: HTMLIFrameElement,
-    script: NodeRuntimeInjectScript
+    script: NodeRuntimeInjectScript,
   ): void;
 }
 
@@ -124,5 +124,5 @@ export interface NodeRuntimeFactoryOptions {
 }
 
 export type NodeRuntimeFactory = (
-  options: NodeRuntimeFactoryOptions
+  options: NodeRuntimeFactoryOptions,
 ) => NodeRuntime;

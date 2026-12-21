@@ -1,13 +1,9 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
-import jsdom from "jsdom";
+/**
+ * @vitest-environment jsdom
+ */
 
 import type { Message } from "./fromConsoleToString";
 import { fromConsoleToString } from "./fromConsoleToString";
-
-global.window = new jsdom.JSDOM().window;
-global.document = window.document;
-global.HTMLElement = window.HTMLElement;
 
 const references = [
   null, // the first item is the log itself

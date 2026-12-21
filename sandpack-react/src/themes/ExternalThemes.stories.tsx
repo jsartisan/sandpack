@@ -1,5 +1,4 @@
 import * as allThemes from "@codesandbox/sandpack-themes";
-import { storiesOf } from "@storybook/react";
 import React from "react";
 
 import {
@@ -11,29 +10,39 @@ import {
   SandpackLayout,
 } from "../";
 
-const stories = storiesOf("presets/Themes (external)", module);
+export default {
+  title: "presets/Themes (external)",
+};
 
-Object.entries(allThemes).forEach(([themeName, value]) =>
-  stories.add(themeName, () => (
-    <>
-      <Sandpack
-        options={{
-          showLineNumbers: true,
-          showInlineErrors: true,
-          showNavigator: true,
-          showTabs: true,
-        }}
-        template="react"
-        theme={value}
-      />
+export const ExternalTheme = {
+  args: { theme: Object.keys(allThemes)[0] },
+  argTypes: {
+    theme: { control: "select", options: Object.keys(allThemes) },
+  },
+  render: ({ theme }: { theme: keyof typeof allThemes }) => {
+    const value = allThemes[theme];
 
-      <SandpackProvider template="react" theme={value}>
-        <SandpackLayout>
-          <SandpackFileExplorer />
-          <SandpackCodeEditor showLineNumbers showTabs />
-          <SandpackPreview showNavigator />
-        </SandpackLayout>
-      </SandpackProvider>
-    </>
-  ))
-);
+    return (
+      <>
+        <Sandpack
+          options={{
+            showLineNumbers: true,
+            showInlineErrors: true,
+            showNavigator: true,
+            showTabs: true,
+          }}
+          template="react"
+          theme={value}
+        />
+
+        <SandpackProvider template="react" theme={value}>
+          <SandpackLayout>
+            <SandpackFileExplorer />
+            <SandpackCodeEditor showLineNumbers showTabs />
+            <SandpackPreview showNavigator />
+          </SandpackLayout>
+        </SandpackProvider>
+      </>
+    );
+  },
+};
