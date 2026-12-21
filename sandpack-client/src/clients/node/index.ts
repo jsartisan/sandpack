@@ -1,13 +1,5 @@
 /* eslint-disable no-console,@typescript-eslint/no-explicit-any,prefer-rest-params,@typescript-eslint/explicit-module-boundary-types */
 
-import { PREVIEW_LOADED_MESSAGE_TYPE, Nodebox } from "@codesandbox/nodebox";
-import type {
-  FilesMap,
-  ShellProcess,
-  FSWatchEvent,
-} from "@codesandbox/nodebox";
-import type { ShellCommandOptions } from "@codesandbox/nodebox/build/modules/shell";
-
 import type {
   ClientOptions,
   ListenerFunction,
@@ -29,17 +21,26 @@ import {
 } from "./client.utils";
 import { loadPreviewIframe, setPreviewIframeProperties } from "./iframe.utils";
 import { injectScriptToIframe } from "./inject-scripts";
+import { createNodeboxRuntime } from "./runtime";
+import type {
+  NodeRuntime,
+  NodeRuntimeCommandOptions,
+  NodeRuntimeFilesMap,
+  NodeRuntimeProcess,
+} from "./runtime";
 import type { SandpackNodeMessage } from "./types";
 
 export class SandpackNode extends SandpackClient {
   // General
   private emitter: EventEmitter;
 
-  // Nodebox
+  // Runtime
   private emulatorIframe!: HTMLIFrameElement;
-  private emulator!: Nodebox;
-  private emulatorShellProcess: ShellProcess | undefined;
-  private emulatorCommand: [string, string[], ShellCommandOptions] | undefined;
+  private emulator!: NodeRuntime;
+  private emulatorShellProcess: NodeRuntimeProcess | undefined;
+  private emulatorCommand:
+    | [string, string[], NodeRuntimeCommandOptions]
+    | undefined;
   private iframePreviewUrl: string | undefined;
   private _modulesCache = new Map();
   private messageChannelId = generateRandomId();
@@ -64,8 +65,10 @@ export class SandpackNode extends SandpackClient {
     // Assign iframes
     this.manageIframes(selector);
 
-    // Init emulator
-    this.emulator = new Nodebox({
+    // Init runtime (Nodebox unless the consumer provides another one)
+    const createRuntime =
+      this.options.experimental_nodeRuntime ?? createNodeboxRuntime;
+    this.emulator = createRuntime({
       iframe: this.emulatorIframe,
       runtimeUrl: this.options.bundlerURL,
     });
@@ -74,8 +77,8 @@ export class SandpackNode extends SandpackClient {
     this.updateSandbox(sandboxInfo);
   }
 
-  // Initialize nodebox, should only ever be called once
-  private async _init(files: FilesMap): Promise<void> {
+  // Initialize the runtime, should only ever be called once
+  private async _init(files: NodeRuntimeFilesMap): Promise<void> {
     await this.emulator.connect();
 
     // 2. Setup
@@ -88,7 +91,7 @@ export class SandpackNode extends SandpackClient {
   /**
    * It initializes the emulator and provide it with files, template and script to run
    */
-  private async compile(files: FilesMap): Promise<void> {
+  private async compile(files: NodeRuntimeFilesMap): Promise<void> {
     try {
       // 1. Init
       this.status = "initializing";
@@ -125,7 +128,7 @@ export class SandpackNode extends SandpackClient {
    * It creates a new shell and run the starting task
    */
   private async createShellProcessFromTask(
-    files: FilesMap
+    files: NodeRuntimeFilesMap
   ): Promise<{ id: string }> {
     const packageJsonContent = readBuffer(files["/package.json"]);
 
@@ -180,13 +183,13 @@ export class SandpackNode extends SandpackClient {
   private async createPreviewURLFromId(id: string): Promise<void> {
     this.iframePreviewUrl = undefined;
 
-    const { url } = await this.emulator.preview.getByShellId(id);
+    const url = await this.emulator.preview.getUrlByProcessId(id);
 
     this.iframePreviewUrl = url + (this.options.startRoute ?? "");
   }
 
   /**
-   * Nodebox needs to handle two types of iframes at the same time:
+   * The runtime needs to handle two types of iframes at the same time:
    *
    * 1. Runtime iframe: where the emulator process runs, which is responsible
    *    for creating the other iframes (hidden);
@@ -250,8 +253,8 @@ export class SandpackNode extends SandpackClient {
 
   private async globalListeners(): Promise<void> {
     window.addEventListener("message", (event) => {
-      if (event.data.type === PREVIEW_LOADED_MESSAGE_TYPE) {
-        injectScriptToIframe(this.iframe, this.messageChannelId);
+      if (this.emulator.isPreviewLoadedMessage(event.data)) {
+        injectScriptToIframe(this.emulator, this.iframe, this.messageChannelId);
       }
 
       if (
@@ -284,7 +287,7 @@ export class SandpackNode extends SandpackClient {
       async (message) => {
         if (!message) return;
 
-        const event = message as FSWatchEvent;
+        const event = message;
 
         const path =
           "newPath" in event

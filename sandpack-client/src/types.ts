@@ -1,3 +1,4 @@
+import type { NodeRuntimeFactory } from "./clients/node/runtime/types";
 import type { SandpackNodeMessage } from "./clients/node/types";
 import type { SandpackRuntimeMessage } from "./clients/runtime/types";
 
@@ -76,6 +77,13 @@ export interface ClientOptions {
    */
   experimental_enableServiceWorker?: boolean;
   experimental_stableServiceWorkerId?: string;
+
+  /**
+   * Creates the runtime used by Node templates (`environment: "node"`).
+   * Defaults to Nodebox. Lets consumers plug in another runtime that
+   * implements `NodeRuntime`.
+   */
+  experimental_nodeRuntime?: NodeRuntimeFactory;
 }
 
 export interface SandboxSetup {
@@ -398,3 +406,19 @@ export type SandpackTemplate =
   | "solid"
   | "nextjs"
   | "node";
+
+export type {
+  NodeRuntime,
+  NodeRuntimeCommandOptions,
+  NodeRuntimeFactory,
+  NodeRuntimeFactoryOptions,
+  NodeRuntimeFileContent,
+  NodeRuntimeFilesMap,
+  NodeRuntimeFileStats,
+  NodeRuntimeFileSystem,
+  NodeRuntimeInjectScript,
+  NodeRuntimeProcess,
+  NodeRuntimeProgress,
+  NodeRuntimeStream,
+  NodeRuntimeWatchEvent,
+} from "./clients/node/runtime/types";

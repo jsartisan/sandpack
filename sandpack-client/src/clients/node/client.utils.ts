@@ -1,9 +1,9 @@
-import type { ShellCommandOptions } from "@codesandbox/nodebox/build/modules/shell";
 import { invariant } from "outvariant";
 
 import type { SandpackBundlerFiles } from "../..";
 import { createError } from "../..";
 
+import type { NodeRuntimeCommandOptions } from "./runtime/types";
 import { tokenize, TokenType } from "./taskManager";
 
 let counter = 0;
@@ -49,7 +49,7 @@ export const fromBundlerFilesToFS = (
  */
 export const findStartScriptPackageJson = (
   packageJson: string
-): [string, string[], ShellCommandOptions] => {
+): [string, string[], NodeRuntimeCommandOptions] => {
   let scripts: Record<string, string> = {};
   // TODO: support postinstall
   const possibleKeys = ["dev", "start"];

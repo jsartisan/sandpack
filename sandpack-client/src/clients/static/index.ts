@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import type { FilesMap } from "@codesandbox/nodebox";
 import type { FileContent } from "static-browser-server";
 import { PreviewController } from "static-browser-server";
 
@@ -15,6 +14,7 @@ import consoleHook from "../../inject-scripts/dist/consoleHook.js";
 import { SandpackClient } from "../base";
 import { EventEmitter } from "../event-emitter";
 import { fromBundlerFilesToFS, generateRandomId } from "../node/client.utils";
+import type { NodeRuntimeFilesMap } from "../node/runtime/types";
 import type { SandpackNodeMessage } from "../node/types";
 
 import { insertHtmlAfterRegex, readBuffer, validateHtml } from "./utils";
@@ -188,7 +188,7 @@ export class SandpackStatic extends SandpackClient {
     });
   }
 
-  private async compile(files: FilesMap): Promise<void> {
+  private async compile(files: NodeRuntimeFilesMap): Promise<void> {
     this.files = new Map(Object.entries(files));
 
     const previewUrl = await this.previewController.initPreview();
