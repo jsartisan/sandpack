@@ -27,6 +27,10 @@ import { createAlmostnodeRuntime } from "@codesandbox/sandpack-client";
 />;
 ```
 
+The project's copy runs at https://sandpack.pawan.dev, a static website on
+Hostinger (`.hostinger/site.json`). `public/.htaccess` keeps the service
+worker uncached there.
+
 For local work, `pnpm --filter sandpack-almostnode-host dev` serves it on
 port 4174, which the Storybook stories under "Runtimes/almostnode" use.
 
