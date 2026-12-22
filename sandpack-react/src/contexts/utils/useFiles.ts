@@ -1,5 +1,5 @@
-import type { SandpackBundlerFiles } from "@codesandbox/sandpack-client";
-import { normalizePath } from "@codesandbox/sandpack-client";
+import type { SandpackBundlerFiles } from "@jsartisan/sandpack-client";
+import { normalizePath } from "@jsartisan/sandpack-client";
 import { useEffect, useState, useRef } from "react";
 
 import type {

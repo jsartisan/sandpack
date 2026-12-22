@@ -1,4 +1,4 @@
-import { SandpackProvider } from "@codesandbox/sandpack-react";
+import { SandpackProvider } from "@jsartisan/sandpack-react";
 import { sandpackDark } from "@codesandbox/sandpack-themes";
 
 import { useBreakpoint } from "../common/useBreakpoint";

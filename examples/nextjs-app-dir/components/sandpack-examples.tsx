@@ -1,4 +1,4 @@
-import { Sandpack } from "@codesandbox/sandpack-react";
+import { Sandpack } from "@jsartisan/sandpack-react";
 import { githubLight, sandpackDark } from "@codesandbox/sandpack-themes";
 /**
  * The only reason this is a separate import, is so

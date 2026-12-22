@@ -3,7 +3,7 @@ import {
   SandpackCodeViewer,
   SandpackProvider,
   SandpackLayout,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import * as themes from "@codesandbox/sandpack-themes";
 import { useTheme } from "next-themes";
 import { useState } from "react";

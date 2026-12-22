@@ -31,13 +31,14 @@ import { getExtension, getTemplate } from "./utils";
 
 const SUFFIX_PLACEHOLDER = "-{{suffix}}";
 
+// CodeSandbox hosts one bundler per upstream release, so this is the latest
+// upstream sandpack-client version, not this package's own version.
+const BUNDLER_VERSION = "2-19-8";
+
 const BUNDLER_URL =
   process.env.CODESANDBOX_ENV === "development"
     ? "http://localhost:3000/"
-    : `https://${process.env.PACKAGE_VERSION?.replace(
-        /\./g,
-        "-",
-      )}${SUFFIX_PLACEHOLDER}-sandpack.codesandbox.io/`;
+    : `https://${BUNDLER_VERSION}${SUFFIX_PLACEHOLDER}-sandpack.codesandbox.io/`;
 
 export class SandpackRuntime extends SandpackClient {
   fileResolverProtocol?: Protocol;

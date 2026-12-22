@@ -1,4 +1,4 @@
-import type { SandpackBundlerFiles } from "@codesandbox/sandpack-client";
+import type { SandpackBundlerFiles } from "@jsartisan/sandpack-client";
 import LZString from "lz-string";
 import * as React from "react";
 

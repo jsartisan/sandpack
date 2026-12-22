@@ -1,4 +1,4 @@
-import type { SandpackBundlerFiles } from "@codesandbox/sandpack-client";
+import type { SandpackBundlerFiles } from "@jsartisan/sandpack-client";
 import { useId as useReactId } from "react";
 
 import { generateRandomId } from "./stringUtils";

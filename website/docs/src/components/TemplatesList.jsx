@@ -1,4 +1,4 @@
-import { SANDBOX_TEMPLATES } from "@codesandbox/sandpack-react";
+import { SANDBOX_TEMPLATES } from "@jsartisan/sandpack-react";
 
 import { SelectorList, SelectorListButton } from "./SelectorList";
 import styles from "./SelectorList.module.css";

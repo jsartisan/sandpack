@@ -2,10 +2,12 @@
 
 # Sandpack React
 
+A fork of CodeSandbox's [`@codesandbox/sandpack-react`](https://github.com/codesandbox/sandpack), maintained at [jsartisan/sandpack](https://github.com/jsartisan/sandpack).
+
 React components that give you the power of editable sandboxes that run in the browser.
 
 ```jsx
-import { Sandpack } from "@codesandbox/sandpack-react";
+import { Sandpack } from "@jsartisan/sandpack-react";
 
 <Sandpack template="react" />;
 ```

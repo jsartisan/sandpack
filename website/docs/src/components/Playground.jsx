@@ -2,7 +2,7 @@ import {
   SandpackCodeViewer,
   SandpackProvider,
   SandpackLayout,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import * as themes from "@codesandbox/sandpack-themes";
 import Link from "next/link";
 import { useTheme } from "next-themes";
@@ -50,7 +50,7 @@ export const Playground = () => {
     : `
 import { ${theme} } from "@codesandbox/sandpack-themes";`;
 
-  const codeBlock = `import { Sandpack } from "@codesandbox/sandpack-react"${themeCodeBlock};
+  const codeBlock = `import { Sandpack } from "@jsartisan/sandpack-react"${themeCodeBlock};
 
 const App = () => {
   const files = {}

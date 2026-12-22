@@ -2,7 +2,7 @@ import {
   SandpackCodeViewer,
   SandpackProvider,
   SandpackThemeProvider,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import { sandpackDark } from "@codesandbox/sandpack-themes";
 
 import { Box } from "./Box";

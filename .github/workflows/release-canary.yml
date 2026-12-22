@@ -44,8 +44,8 @@ jobs:
 
       - name: Prepare | Build
         run: |
-          pnpm --filter @codesandbox/sandpack-client build:publish 
-          pnpm --filter @codesandbox/sandpack-react build:publish
+          pnpm --filter @jsartisan/sandpack-client build:publish 
+          pnpm --filter @jsartisan/sandpack-react build:publish
           pnpm --filter @codesandbox/sandpack-themes build:publish
 
       - name: Prepare | Lerna Version

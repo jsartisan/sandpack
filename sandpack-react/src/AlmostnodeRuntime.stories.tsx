@@ -1,4 +1,4 @@
-import { createAlmostnodeRuntime } from "@codesandbox/sandpack-client";
+import { createAlmostnodeRuntime } from "@jsartisan/sandpack-client";
 import React from "react";
 
 import type { SandpackFiles } from "./types";

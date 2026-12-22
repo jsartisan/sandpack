@@ -2,7 +2,7 @@ import {
   Sandpack,
   SandpackProvider,
   SandpackCodeViewer,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import * as themeGallery from "@codesandbox/sandpack-themes";
 import Container, {
   ContainerControls,

@@ -11,7 +11,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "*",
+    "@jsartisan/sandpack-react": "*",
     "@codesandbox/sandpack-themes": "*",
     "eslint-config-next": "^14.0.0",
     "next": "^14.0.0",

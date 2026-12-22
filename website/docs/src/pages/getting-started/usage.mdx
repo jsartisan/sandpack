@@ -22,7 +22,7 @@ The `template` property accepts a [defined preset list](https://github.com/codes
 Once you've chosen your starter template, you will most likely want to pass custom code into your Sandpack instance. The simplest way to do this, is to add and override files via the `files` prop.
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default function App() {
   return (
@@ -53,7 +53,7 @@ Keep in mind that the tabs only show the name of the file and not the full path.
 The files prop accepts two formats of object, `string` or another `object`, where you can pass other configurations for the file. 
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default function App() {
   return (
@@ -93,7 +93,7 @@ Any `template` will include the needed dependencies, but you can specify any add
 Inside `customSetup` prop you can pass a `dependencies` object. The `key` should be the name of the package, while the value is the `version`, in exactly the same format as it would be inside `package.json`.
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default function App() {
   return (
@@ -126,7 +126,7 @@ export default function App() {
 You can also pass an array of `externalResources` into the `options` prop to specify static links to external CSS or JS resources elsewhere on the web. These resources get injected into the `head` of your HTML and are then globally available. Here's an example using the Tailwind CSS CDN:
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default function App() {
   return (
@@ -222,7 +222,7 @@ You can override the entire hidden/active system with two settings (`visibleFile
 Notice that both options require you to match the exact file paths inside the sandbox, so use with caution as this can quite easily create errors in the long term.
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default () => {
   return (

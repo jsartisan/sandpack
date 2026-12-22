@@ -29,7 +29,7 @@ The first component inside the `Provider` is `SandpackLayout`. This component en
   SandpackLayout,
   SandpackCodeEditor,
   SandpackPreview,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -53,7 +53,7 @@ You can easily swap the two components inside the `SandpackLayout` to get a diff
   SandpackLayout,
   SandpackCodeEditor,
   SandpackPreview,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -87,7 +87,7 @@ There's nothing stopping you from rendering multiple previews in the same `Provi
   SandpackProvider,
   SandpackLayout,
   SandpackPreview,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -128,7 +128,7 @@ The `<SandpackPreview />` component also allows you to add additional buttons to
   SandpackLayout,
   SandpackCodeEditor,
   SandpackPreview,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -156,7 +156,7 @@ For advanced use cases, children of `<SandpackPreview>` are rendered at the end 
 You can imperatively retrieve the Sandpack client from a SandpackPreview ref, and also consume or interact with the current state of the preview. Check out the [type definitions](/api/react/interfaces/SandpackPreviewRef) for more details.
 
 ```jsx
-import { SandpackPreviewRef, useSandpack, SandpackPreview } from "@codesandbox/sandpack-react"
+import { SandpackPreviewRef, useSandpack, SandpackPreview } from "@jsartisan/sandpack-react"
 
 const SandpackPreviewClient: React.FC = () => {
   const { sandpack } = useSandpack();
@@ -199,7 +199,7 @@ The `SandpackCodeEditor` component renders a wrapper over [`codemirror`](https:/
   SandpackLayout,
   SandpackPreview,
   SandpackCodeEditor,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -249,7 +249,7 @@ Sandpack uses CodeMirror under the hood to provide a nice editor. You can extend
   SandpackProvider, 
   SandpackLayout, 
   SandpackCodeEditor 
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import { autocompletion, completionKeymap } from "@codemirror/autocomplete";
 
 export default () => (
@@ -380,7 +380,7 @@ The `SandpackFileExplorer` provides a minimal but very powerful experience to na
   SandpackLayout, 
   SandpackCodeEditor, 
   SandpackFileExplorer 
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -429,7 +429,7 @@ There are two ways to run tests and check out the output:
 Using `test-ts` template preset, which contains an example test.
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default () => <Sandpack template="test-ts" />;
 `}
@@ -445,7 +445,7 @@ Standalone and configurable component to run tests, which you can combine with `
   SandpackLayout, 
   SandpackCodeEditor, 
   SandpackTests 
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="test-ts">
@@ -485,7 +485,7 @@ Add the matchers either as a dependency or as a file and then import the matcher
   SandpackLayout, 
   SandpackCodeEditor, 
   SandpackTests 
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 const extendedTest = \`import \* as matchers from 'jest-extended';
 import { add } from './add';
@@ -526,7 +526,7 @@ import {
   SandpackLayout,
   SandpackCodeEditor,
   SandpackTests,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider
@@ -560,7 +560,7 @@ There are three ways to print the logs:
 - `useSandpackConsole`: React hook to consume the console logs from a Sandpack client;
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default () => (
   <Sandpack
@@ -613,7 +613,7 @@ For situations when you strictly want to show some code and run it in the browse
   SandpackCodeEditor,
   SandpackCodeViewer,
   SandpackPreview,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -661,7 +661,7 @@ Let's use the `UnstyledOpenInCodeSandboxButton` as an example:
   SandpackLayout,
   SandpackCodeEditor,
   UnstyledOpenInCodeSandboxButton,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">
@@ -692,7 +692,7 @@ code of your **active** component instead of the preview page:
   SandpackLayout,
   SandpackCodeEditor,
   SandpackTranspiledCode,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="react">

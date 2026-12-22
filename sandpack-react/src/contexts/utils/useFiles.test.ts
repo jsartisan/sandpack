@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import type { SandpackBundlerFile } from "@codesandbox/sandpack-client/src";
+import type { SandpackBundlerFile } from "@jsartisan/sandpack-client/src";
 import { renderHook, act } from "@testing-library/react";
 
 import { VANILLA_TEMPLATE } from "../../templates";

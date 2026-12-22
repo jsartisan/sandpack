@@ -1,4 +1,4 @@
-import { Sandpack } from "@codesandbox/sandpack-react";
+import { Sandpack } from "@jsartisan/sandpack-react";
 
 const files = {
   "/data.js": {
@@ -53,7 +53,7 @@ const files = {
   "/App.js": `import { 
   SandpackProvider, 
   SandpackCodeViewer 
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 import decorators from "./data.js";
 import "./index.css";
@@ -95,7 +95,7 @@ export default function Decorators() {
     <Sandpack
       customSetup={{
         dependencies: {
-          "@codesandbox/sandpack-react": "latest",
+          "@jsartisan/sandpack-react": "latest",
         },
       }}
       files={files}

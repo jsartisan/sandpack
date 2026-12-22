@@ -56,7 +56,6 @@ const configs = [
         values: {
           global: "globalThis",
           "process.env.CODESANDBOX_ENV": `"${process.env.CODESANDBOX_ENV}"`,
-          "process.env.PACKAGE_VERSION": `"${pkg.version}"`,
         },
       }),
     ],

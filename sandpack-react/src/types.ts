@@ -13,7 +13,7 @@ import type {
   SandpackLogLevel,
   NpmRegistry,
   NodeRuntimeFactory,
-} from "@codesandbox/sandpack-client";
+} from "@jsartisan/sandpack-client";
 import type React from "react";
 
 import type { ClientPropsOverride } from "./contexts/utils/useClient";

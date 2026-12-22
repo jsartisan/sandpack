@@ -1,11 +1,11 @@
 import type {
   SandpackBundlerFile,
   SandpackBundlerFiles,
-} from "@codesandbox/sandpack-client";
+} from "@jsartisan/sandpack-client";
 import {
   addPackageJSONIfNeeded,
   normalizePath,
-} from "@codesandbox/sandpack-client";
+} from "@jsartisan/sandpack-client";
 
 import { SANDBOX_TEMPLATES } from "../templates";
 import type {

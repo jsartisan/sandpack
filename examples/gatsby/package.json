@@ -16,7 +16,7 @@
     "clean": "gatsby clean"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "*",
+    "@jsartisan/sandpack-react": "*",
     "@codesandbox/sandpack-themes": "*",
     "gatsby": "^5.7.0",
     "react": "^18.2.0",

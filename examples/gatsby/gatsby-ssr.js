@@ -1,5 +1,5 @@
 import * as React from "react";
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@jsartisan/sandpack-react";
 
 export const onRenderBody = ({ setHeadComponents }) => {
   setHeadComponents([

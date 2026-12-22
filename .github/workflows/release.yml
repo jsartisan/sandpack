@@ -93,8 +93,8 @@ jobs:
 
       - name: Prepare | Build
         run: |
-          pnpm --filter @codesandbox/sandpack-client build:publish
-          pnpm --filter @codesandbox/sandpack-react build:publish
+          pnpm --filter @jsartisan/sandpack-client build:publish
+          pnpm --filter @jsartisan/sandpack-react build:publish
           pnpm --filter @codesandbox/sandpack-themes build:publish
 
       - name: Release | Lerna Publish
@@ -103,7 +103,7 @@ jobs:
       # Publish to GitHub packages too
 
       - name: "GitHub packages: Setup GitHub npm registry"
-        run: echo -e "@codesandbox:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${GH_TOKEN}" > .npmrc
+        run: echo -e "@jsartisan:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${GH_TOKEN}" > .npmrc
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -10,19 +10,19 @@ Install the Sandpack dependency on your project.
 
   <Tab>  
 ```bash
-npm i @codesandbox/sandpack-react
+npm i @jsartisan/sandpack-react
 ```
   </Tab>
 
   <Tab>
 ```bash
-yarn add @codesandbox/sandpack-react 
+yarn add @jsartisan/sandpack-react 
 ```
   </Tab>
 
   <Tab>
 ```bash
-pnpm add @codesandbox/sandpack-react 
+pnpm add @jsartisan/sandpack-react 
 ```
   </Tab>
   
@@ -35,7 +35,7 @@ All the components and the bundler are packed inside the `Sandpack` component, w
 This should give you a nice code editor with a preview that runs in the browser.
 
 <CodeBlock stack>
-{`import { Sandpack } from "@codesandbox/sandpack-react";
+{`import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default function App() {
   return <Sandpack />
@@ -61,7 +61,7 @@ To use Sandpack with CDN, simply include the Sandpack tag in your HTML file and 
           "react": "https://esm.sh/react@18.2.0",
           "react-dom": "https://esm.sh/react-dom@18.2.0",
           "react-dom/": "https://esm.sh/react-dom@18.2.0/",
-          "@codesandbox/sandpack-react": "https://esm.sh/@codesandbox/sandpack-react@2.8.0"
+          "@jsartisan/sandpack-react": "https://esm.sh/@jsartisan/sandpack-react@2.8.0"
         }
       }
     </script>
@@ -69,7 +69,7 @@ To use Sandpack with CDN, simply include the Sandpack tag in your HTML file and 
     <script type="module">
       import React from "react";
       import { createRoot } from "react-dom/client";
-      import { Sandpack } from "@codesandbox/sandpack-react";
+      import { Sandpack } from "@jsartisan/sandpack-react";
 
       const root = createRoot(document.getElementById("root"));
       const sandpackComponent = React.createElement(

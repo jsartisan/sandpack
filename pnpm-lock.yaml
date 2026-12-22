@@ -319,7 +319,7 @@ importers:
       '@codemirror/view':
         specifier: ^6.44.3
         version: 6.44.3
-      '@codesandbox/sandpack-client':
+      '@jsartisan/sandpack-client':
         specifier: workspace:^
         version: link:../sandpack-client
       '@lezer/highlight':
@@ -425,15 +425,15 @@ importers:
       '@codemirror/legacy-modes':
         specifier: ^6.3.1
         version: 6.3.1
-      '@codesandbox/sandpack-react':
-        specifier: workspace:*
-        version: link:../../sandpack-react
       '@codesandbox/sandpack-themes':
         specifier: workspace:*
         version: link:../../sandpack-themes
       '@headlessui/react':
         specifier: ^1.6.6
         version: 1.7.4(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@jsartisan/sandpack-react':
+        specifier: workspace:*
+        version: link:../../sandpack-react
       '@mdx-js/react':
         specifier: ^2.1.2
         version: 2.1.5(react@18.2.0)
@@ -546,12 +546,12 @@ importers:
 
   website/docs:
     dependencies:
-      '@codesandbox/sandpack-react':
-        specifier: workspace:*
-        version: link:../../sandpack-react
       '@codesandbox/sandpack-themes':
         specifier: workspace:*
         version: link:../../sandpack-themes
+      '@jsartisan/sandpack-react':
+        specifier: workspace:*
+        version: link:../../sandpack-react
       '@radix-ui/react-tabs':
         specifier: ^1.0.1
         version: 1.0.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -585,12 +585,12 @@ importers:
 
   website/landing:
     dependencies:
-      '@codesandbox/sandpack-react':
-        specifier: workspace:*
-        version: link:../../sandpack-react
       '@codesandbox/sandpack-themes':
         specifier: workspace:*
         version: link:../../sandpack-themes
+      '@jsartisan/sandpack-react':
+        specifier: workspace:*
+        version: link:../../sandpack-react
       '@stitches/react':
         specifier: ^1.2.5
         version: 1.2.8(react@18.2.0)
@@ -637,7 +637,7 @@ importers:
 
   website/theme:
     dependencies:
-      '@codesandbox/sandpack-react':
+      '@jsartisan/sandpack-react':
         specifier: workspace:*
         version: link:../../sandpack-react
       eslint-config-next:

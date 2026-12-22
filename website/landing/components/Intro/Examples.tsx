@@ -2,7 +2,7 @@ import {
   SandpackLayout,
   SandpackPreview,
   SandpackProvider,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import { styled } from "@stitches/react";
 import { motion, useTransform, useViewportScroll } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -109,7 +109,7 @@ export const Examples: React.FC = () => {
               >
                 <SandpackProvider
                   customSetup={{
-                    dependencies: { "@codesandbox/sandpack-react": "latest" },
+                    dependencies: { "@jsartisan/sandpack-react": "latest" },
                   }}
                   files={layoutFiles}
                   options={{

@@ -20,7 +20,7 @@ framework agnostic and facilitates the handshake between your context and the bu
 React components that give you the power of editable sandboxes that run in the browser.
 
 ```jsx
-import { Sandpack } from "@codesandbox/sandpack-react";
+import { Sandpack } from "@jsartisan/sandpack-react";
 
 <Sandpack template="react" />;
 ```

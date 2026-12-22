@@ -15,7 +15,7 @@ Sandpack loads this page in its hidden runtime iframe. Previews load from
 3. Point Sandpack at it:
 
 ```tsx
-import { createAlmostnodeRuntime } from "@codesandbox/sandpack-client";
+import { createAlmostnodeRuntime } from "@jsartisan/sandpack-client";
 
 <Sandpack
   customSetup={{ environment: "node" }}

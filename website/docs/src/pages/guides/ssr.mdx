@@ -9,7 +9,7 @@ import { Callout } from "nextra-theme-docs";
 The `getSandpackCssText` function, which is available in the main package, is responsible for getting the Sandpack CSS string and server-side render it. Furthermore, Sandpack uses [stitches/core](https://stitches.dev/) under the hood to generate and dedupe theme variation, ensuring a consistent and lightweight CSS output.
 
 ```jsx
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@jsartisan/sandpack-react";
 
 const cssTextOutput = getSandpackCssText();
 ```
@@ -33,7 +33,7 @@ Here's some examples of how to use in some popular React frameworks.
 // components/sandpack-styles.tsx
 "use client";
 
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@jsartisan/sandpack-react";
 import { useServerInsertedHTML } from "next/navigation";
 
 /**
@@ -83,7 +83,7 @@ export default function RootLayout({
 <br />
 
 ```jsx
-import { Sandpack } from "@codesandbox/sandpack-react";
+import { Sandpack } from "@jsartisan/sandpack-react";
 
 export default function Home() {
   return (
@@ -103,7 +103,7 @@ export default function Home() {
 ```js
 // pages/_document.tsx
 
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@jsartisan/sandpack-react";
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
@@ -132,7 +132,7 @@ export default function Document() {
 ```js
 // gatsby-ssr.js
 import * as React from "react";
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@jsartisan/sandpack-react";
 
 export const onRenderBody = ({ setHeadComponents }) => {
   setHeadComponents([
