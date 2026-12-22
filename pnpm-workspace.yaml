@@ -2,14 +2,18 @@ packages:
   - sandpack-client
   - sandpack-react
   - sandpack-themes
+  - sandpack-almostnode-host
   - website/*
 allowBuilds:
   "@napi-rs/simple-git-linux-x64-gnu": true
   "@parcel/watcher": true
+  "@mongodb-js/zstd": false
+  "@swc/core": false
   core-js: false
   es5-ext: false
   esbuild: true
   lightningcss-cli: true
+  node-liblzma: false
   nx: true
   puppeteer: false
   turbo: true
