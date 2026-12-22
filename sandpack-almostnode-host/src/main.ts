@@ -1,9 +1,7 @@
 import {
-  NextDevServer,
   ViteDevServer,
   createContainer,
   stream,
-  type DevServer,
   type ServerBridge,
 } from "almostnode";
 
@@ -15,10 +13,11 @@ import {
   type HostRequestMessage,
 } from "../../sandpack-client/src/clients/node/runtime/almostnode/protocol";
 
+import { NextServer } from "./next/server-components/server";
 import { injectPreviewClient } from "./preview-client";
 
 const container = createContainer();
-const { vfs, serverBridge } = container;
+const { vfs, runtime, serverBridge } = container;
 
 const send = (event: HostEvent): void => {
   window.parent.postMessage(
@@ -47,6 +46,8 @@ serverBridge.handleRequest = async (...args) => {
   return injectPreviewClient(response);
 };
 
+type DevServer = ViteDevServer | NextServer;
+
 interface Shell {
   abort: AbortController;
   server?: DevServer;
@@ -73,7 +74,7 @@ const startDevServer = (
   }
 
   if (command === "next" && args[0] === "dev") {
-    return new NextDevServer(vfs, { port: portFromArgs(args, 3000) });
+    return new NextServer(vfs, runtime, portFromArgs(args, 3000));
   }
 
   return undefined;
@@ -124,7 +125,7 @@ const runShell = async ({
       shellId,
       progress: { state: "starting_command" },
     });
-    (server as ViteDevServer).setHMRTarget(hmrTarget);
+    server.setHMRTarget(hmrTarget);
     serverBridge.registerServer(asVirtualServer(server), server.getPort());
     server.start();
     shells.set(shellId, {
@@ -188,6 +189,12 @@ const runShell = async ({
   });
 };
 
+const notifyFileChanged = (path: string): void => {
+  for (const { server } of shells.values()) {
+    if (server instanceof NextServer) void server.fileChanged(path);
+  }
+};
+
 const handlers: {
   [M in HostMethod]: (
     params: HostMethods[M]["params"],
@@ -207,6 +214,7 @@ const handlers: {
       recursive: true,
     });
     vfs.writeFileSync(path, content);
+    notifyFileChanged(path);
   },
   "fs.stat": ({ path }) => {
     const stats = vfs.statSync(path);
@@ -219,6 +227,7 @@ const handlers: {
     }
     if (!vfs.statSync(path).isDirectory()) {
       vfs.unlinkSync(path);
+      notifyFileChanged(path);
       return;
     }
     if (!recursive) throw new Error(`EISDIR: is a directory, rm '${path}'`);
