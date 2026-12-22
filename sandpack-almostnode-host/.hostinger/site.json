@@ -1,5 +1,7 @@
 {
   "domain": "sandpack.pawan.dev",
+  "subdomain": "runtime.sandpack.pawan.dev",
+  "directory": "public_html/runtime",
   "username": "u384157275",
   "type": "static"
 }
