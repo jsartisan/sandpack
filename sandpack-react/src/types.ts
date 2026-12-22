@@ -12,6 +12,7 @@ import type {
   UnsubscribeFunction,
   SandpackLogLevel,
   NpmRegistry,
+  NodeRuntimeFactory,
 } from "@codesandbox/sandpack-client";
 import type React from "react";
 
@@ -168,6 +169,12 @@ export interface SandpackOptions {
   id?: string;
   logLevel?: SandpackLogLevel;
   bundlerURL?: string;
+  /**
+   * Engine that runs the `node` environment. Defaults to Nodebox. Pass
+   * `createAlmostnodeRuntime` with `bundlerURL` set to a deployed
+   * sandpack-almostnode-host page to run on almostnode instead.
+   */
+  experimental_nodeRuntime?: NodeRuntimeFactory;
   startRoute?: string;
   skipEval?: boolean;
   fileResolver?: FileResolver;
@@ -470,6 +477,12 @@ export interface SandpackInternalOptions<
   id?: string;
   logLevel?: SandpackLogLevel;
   bundlerURL?: string;
+  /**
+   * Engine that runs the `node` environment. Defaults to Nodebox. Pass
+   * `createAlmostnodeRuntime` with `bundlerURL` set to a deployed
+   * sandpack-almostnode-host page to run on almostnode instead.
+   */
+  experimental_nodeRuntime?: NodeRuntimeFactory;
   bundlerTimeOut?: number;
   startRoute?: string;
   skipEval?: boolean;

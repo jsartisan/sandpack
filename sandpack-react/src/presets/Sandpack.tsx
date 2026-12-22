@@ -64,6 +64,7 @@ export const Sandpack: SandpackInternal = ({
     autorun: options.autorun,
     autoReload: options.autoReload,
     bundlerURL: options.bundlerURL,
+    experimental_nodeRuntime: options.experimental_nodeRuntime,
     startRoute: options.startRoute,
     skipEval: options.skipEval,
     fileResolver: options.fileResolver,

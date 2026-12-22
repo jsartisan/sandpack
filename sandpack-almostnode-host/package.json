@@ -1,0 +1,20 @@
+{
+  "name": "sandpack-almostnode-host",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Static page that runs Sandpack's Node templates on almostnode",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --port 4174",
+    "preview": "vite preview --port 4174",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "almostnode": "0.2.14"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "@types/node": "^26.6.12"
+  }
+}

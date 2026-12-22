@@ -1,0 +1,8 @@
+# The service worker must not be cached, or a new deploy never reaches browsers
+<Files "__sw__.js">
+  Header set Cache-Control "no-cache"
+  Header set Service-Worker-Allowed "/"
+</Files>
+
+AddType application/wasm .wasm
+

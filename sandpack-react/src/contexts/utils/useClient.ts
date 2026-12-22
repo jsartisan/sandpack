@@ -182,6 +182,7 @@ export const useClient: UseClient = (
         {
           externalResources: options.externalResources,
           bundlerURL: options.bundlerURL,
+          experimental_nodeRuntime: options.experimental_nodeRuntime,
           startRoute: clientPropsOverride?.startRoute ?? options.startRoute,
           fileResolver: options.fileResolver,
           skipEval: options.skipEval ?? false,
