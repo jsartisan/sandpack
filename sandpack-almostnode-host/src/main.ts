@@ -1,5 +1,4 @@
 import {
-  NextDevServer,
   ViteDevServer,
   createContainer,
   stream,
@@ -15,6 +14,7 @@ import {
   type HostRequestMessage,
 } from "../../sandpack-client/src/clients/node/runtime/almostnode/protocol";
 
+import { createNextServer } from "./next/create-next-server";
 import { injectPreviewClient } from "./preview-client";
 
 const container = createContainer();
@@ -73,7 +73,7 @@ const startDevServer = (
   }
 
   if (command === "next" && args[0] === "dev") {
-    return new NextDevServer(vfs, { port: portFromArgs(args, 3000) });
+    return createNextServer(vfs, portFromArgs(args, 3000));
   }
 
   return undefined;

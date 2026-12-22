@@ -53,6 +53,83 @@ export default function Page() {
   ),
 };
 
+const nextSrcDirectory: SandpackFiles = {
+  "/src/app/globals.css": `@import "tailwindcss";
+
+@theme {
+  --color-brand: #0a7f5a;
+}`,
+  "/src/app/layout.tsx": `import type { ReactNode } from "react";
+import "./globals.css";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return children;
+}`,
+  "/src/app/page.tsx": `import { version } from "react";
+import { Card } from "@/components/Card";
+
+export default function Page() {
+  return (
+    <main className="p-6">
+      <h1 className="text-2xl font-bold text-brand">React {version}</h1>
+      <Card />
+      <img className="mt-6 w-64 rounded-xl" src="share-image" alt="Share" />
+    </main>
+  );
+}`,
+  "/src/components/Card.tsx": `export function Card() {
+  return (
+    <p className="mt-4 rounded-xl bg-linear-to-r from-brand to-sky-600 p-4 text-white">
+      Styled by Tailwind 4
+    </p>
+  );
+}`,
+  "/src/lib/greet.ts":
+    "export const greet = (name: string) => `Hello from ${name}`;",
+  "/src/app/share-image/route.tsx": `import { ImageResponse } from "next/og";
+import { greet } from "@/lib/greet";
+
+export function GET() {
+  return new ImageResponse(
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "100%",
+        color: "white",
+        background: "#0a7f5a",
+        fontSize: 96,
+      }}
+    >
+      {greet("next/og")}
+    </div>,
+  );
+}`,
+  "/src/app/sitemap.ts": `export default function sitemap() {
+  return [{ url: "https://example.com", lastModified: new Date() }];
+}`,
+  "/tsconfig.json": JSON.stringify(
+    { compilerOptions: { paths: { "@/*": ["./src/*"] } } },
+    null,
+    2,
+  ),
+  "/package.json": JSON.stringify(
+    {
+      scripts: { dev: "next dev" },
+      dependencies: {
+        next: "^16.0.0",
+        react: "^19.0.0",
+        "react-dom": "^19.0.0",
+        tailwindcss: "^4.0.0",
+      },
+    },
+    null,
+    2,
+  ),
+};
+
 const viteReact: SandpackFiles = {
   "/index.html": `<!DOCTYPE html>
 <html lang="en">
@@ -106,6 +183,14 @@ export const NextAppRouter = () => (
     customSetup={{ environment: "node" }}
     files={nextAppRouter}
     options={{ ...options, activeFile: "/app/page.jsx" }}
+  />
+);
+
+export const NextSrcDirectory = () => (
+  <Sandpack
+    customSetup={{ environment: "node" }}
+    files={nextSrcDirectory}
+    options={{ ...options, activeFile: "/src/app/page.tsx" }}
   />
 );
 
