@@ -61,10 +61,24 @@ port 4174, which the Storybook stories under "Runtimes/almostnode" use.
   sandbox, because everyone who opens the preview can read it.
 - Route handlers can use `tsconfig.json` path aliases, npm packages,
   `node:fs` and `next/og`. `next/headers` and `request.cookies` do not work.
-- A page's CSS loads with the page. CSS that only another route imports is
-  missing after a client-side navigation, until a reload.
 - `sitemap.ts`, `robots.ts` and `manifest.ts` work. `generateSitemaps` does not.
 
-Pages and layouts still render in the browser, not on a server. A page that
-imports `node:fs` or `node:child_process` fails to load, and route handlers
-can't start child processes.
+### Server components
+
+App router pages and layouts run in the in-browser Node as React Server
+Components (`src/next/server-components/`), so they can use `node:fs`,
+`node:child_process`, async components and `generateMetadata`. Packages that
+they import are installed from npm. App router projects always get React 19 or
+later.
+
+- A page appears once it has finished rendering, so `loading.tsx` does not
+  stream in.
+- Client components render only in the browser, not to HTML on the server.
+- Server Actions (`"use server"`), top-level `await` and `next/og` do not work
+  in pages.
+- `execFileSync` runs only `node <script>`, and only when the script finishes
+  synchronously. Route handlers can't start child processes.
+- `fetch` in server code follows the browser's CORS rules.
+- Packages with native binaries do not load.
+- An edit to a client file that exports more than components reloads the
+  preview.
