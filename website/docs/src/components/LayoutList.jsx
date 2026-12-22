@@ -10,7 +10,7 @@ import {
   SandpackReactContext,
   CodeEditor,
   SandpackStack,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 import { SelectorList, SelectorListButton } from "./SelectorList";
 

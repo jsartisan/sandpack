@@ -33,8 +33,8 @@
     "text": "powered by"
   },
   "commands": {
-    "import": "import { Sandpack } from \"@codesandbox/sandpack-react\"",
-    "install": "npm install @codesandbox/sandpack-react"
+    "import": "import { Sandpack } from \"@jsartisan/sandpack-react\"",
+    "install": "npm install @jsartisan/sandpack-react"
   },
   "resources": [
     {

@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.21.0](https://github.com/jsartisan/sandpack) (2026-12-22)
+
+First release of the [jsartisan/sandpack](https://github.com/jsartisan/sandpack) fork.
+
+### Features
+
+- rename `@codesandbox/sandpack-client` to `@jsartisan/sandpack-client`
+- run Node templates through a swappable runtime, with `createAlmostnodeRuntime` as an open alternative to Nodebox (experimental)
+
+### Build
+
+- publish JavaScript that targets ES2017 or newer instead of ES5
+
 ## [2.19.8](https://github.com/codesandbox/sandpack/compare/v2.19.7...v2.19.8) (2024-09-12)
 
 ### Bug Fixes

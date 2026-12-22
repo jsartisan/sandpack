@@ -183,7 +183,7 @@ function HeaderText({ children, ...props }) {
 }
 
 function Clipboard() {
-  const installCommand = "npm install @codesandbox/sandpack-react"
+  const installCommand = "npm install @jsartisan/sandpack-react"
 
   return (
     <Button

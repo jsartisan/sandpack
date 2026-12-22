@@ -2,7 +2,7 @@ import {
   SandpackCodeEditor,
   SandpackLayout,
   SandpackProvider,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import { sandpackDark } from "@codesandbox/sandpack-themes";
 import cn from "clsx";
 import { useTheme } from "next-themes";

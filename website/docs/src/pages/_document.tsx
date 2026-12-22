@@ -1,4 +1,4 @@
-import { getSandpackCssText } from "@codesandbox/sandpack-react";
+import { getSandpackCssText } from "@jsartisan/sandpack-react";
 import type { DocumentContext, DocumentInitialProps } from "next/document";
 import Document, { Html, Head, Main, NextScript } from "next/document";
 

@@ -3,14 +3,14 @@
   "private": true,
   "version": "0.0.1",
   "scripts": {
-    "build:deps": "pnpm --filter @codesandbox/sandpack-client build && pnpm --filter @codesandbox/sandpack-react build && pnpm --filter @codesandbox/sandpack-themes build",
+    "build:deps": "pnpm --filter @jsartisan/sandpack-client build && pnpm --filter @jsartisan/sandpack-react build && pnpm --filter @codesandbox/sandpack-themes build",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "workspace:*",
+    "@jsartisan/sandpack-react": "workspace:*",
     "eslint-config-next": "^14.0.0",
     "framer-motion": "^5.3.3",
     "humanize-string": "^3.0.0",

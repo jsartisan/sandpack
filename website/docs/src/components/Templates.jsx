@@ -3,7 +3,7 @@ import {
   SandpackCodeViewer,
   SandpackProvider,
   SandpackLayout,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import { sandpackDark } from "@codesandbox/sandpack-themes";
 import { useTheme } from "next-themes";
 import { useState } from "react";
@@ -26,7 +26,7 @@ export default function Templates() {
     return "light";
   };
 
-  const codeBlock = `import { Sandpack } from "@codesandbox/sandpack-react"
+  const codeBlock = `import { Sandpack } from "@jsartisan/sandpack-react"
 
 <Sandpack template="${current}" />`;
 

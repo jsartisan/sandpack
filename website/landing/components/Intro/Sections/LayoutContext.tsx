@@ -26,7 +26,7 @@ const ORIGINAL_CODE = {
   SandpackThemeProvider,
   SandpackCodeEditor,
   SandpackTranspiledCode,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 
 export default () => (
   <SandpackProvider template="vanilla">

@@ -6,8 +6,8 @@ import {
   SandpackPreview,
   SandpackProvider,
   useSandpack,
-} from "@codesandbox/sandpack-react";
-import type { SandpackOptions } from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
+import type { SandpackOptions } from "@jsartisan/sandpack-react";
 import { sandpackDark } from "@codesandbox/sandpack-themes";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -55,7 +55,7 @@ export const CodeBlock: React.FC<{
   const sandpackProps = {
     customSetup: {
       dependencies: {
-        "@codesandbox/sandpack-react": "2.18.1",
+        "@jsartisan/sandpack-react": "2.18.1",
         "@codesandbox/sandpack-themes": "latest",
       },
     },

@@ -1,11 +1,12 @@
 {
-  "name": "@codesandbox/sandpack-react",
-  "version": "2.20.0",
+  "name": "@jsartisan/sandpack-react",
+  "version": "2.21.0",
   "description": "",
   "keywords": [],
   "repository": {
     "type": "git",
-    "url": "https://github.com/codesandbox/sandpack"
+    "url": "https://github.com/jsartisan/sandpack",
+    "directory": "sandpack-react"
   },
   "license": "Apache-2.0",
   "author": "CodeSandbox",
@@ -48,6 +49,9 @@
     "package.json",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.2",
@@ -57,7 +61,7 @@
     "@codemirror/language": "^6.13.1",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
-    "@codesandbox/sandpack-client": "workspace:^",
+    "@jsartisan/sandpack-client": "workspace:^",
     "@lezer/highlight": "^1.2.5",
     "@react-hook/intersection-observer": "^3.1.2",
     "@stitches/core": "^1.2.8",

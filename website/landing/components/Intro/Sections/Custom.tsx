@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { CodeEditorRef } from "@codesandbox/sandpack-react";
+import type { CodeEditorRef } from "@jsartisan/sandpack-react";
 import {
   useSandpack,
   useActiveCode,
   SandpackThemeProvider,
   SandpackCodeEditor,
-} from "@codesandbox/sandpack-react";
+} from "@jsartisan/sandpack-react";
 import { sandpackDark } from "@codesandbox/sandpack-themes";
 import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";

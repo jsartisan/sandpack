@@ -1,4 +1,4 @@
-import { defaultLight, defaultDark } from "@codesandbox/sandpack-react";
+import { defaultLight, defaultDark } from "@jsartisan/sandpack-react";
 import Values from "values.js";
 
 export const generateBasedOnSimpleColors = (color, base) => {

@@ -12,7 +12,7 @@
     "test-docs": "alex pages/**/"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "workspace:*",
+    "@jsartisan/sandpack-react": "workspace:*",
     "@codesandbox/sandpack-themes": "workspace:*",
     "@radix-ui/react-tabs": "^1.0.1",
     "amplitude-js": "^8.13.0",

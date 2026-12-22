@@ -1,4 +1,4 @@
-import type { NodeRuntimeProgress } from "@codesandbox/sandpack-client";
+import type { NodeRuntimeProgress } from "@jsartisan/sandpack-client";
 import * as React from "react";
 
 import { useSandpack } from "./useSandpack";

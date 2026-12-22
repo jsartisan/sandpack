@@ -1,4 +1,4 @@
-import { Sandpack } from "@codesandbox/sandpack-react";
+import { Sandpack } from "@jsartisan/sandpack-react";
 import Link from "next/link";
 
 const PageNotFound: React.FC = () => {

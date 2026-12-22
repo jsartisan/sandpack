@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { SandpackPredefinedTemplate } from "@codesandbox/sandpack-react";
+import type { SandpackPredefinedTemplate } from "@jsartisan/sandpack-react";
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import { useInView } from "react-intersection-observer";

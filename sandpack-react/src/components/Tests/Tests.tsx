@@ -1,4 +1,4 @@
-import type { TestError } from "@codesandbox/sandpack-client";
+import type { TestError } from "@jsartisan/sandpack-client";
 import React from "react";
 
 import { css } from "../../styles";
