@@ -22,6 +22,53 @@ const tailwindSource = (css: string): string => {
   return `<script>document.head.append(Object.assign(document.createElement("style"), { type: "text/tailwindcss", textContent: ${text} }))</script>`;
 };
 
+/** Which script and `<style>` type a project's own CSS needs */
+export const adaptTailwindCss = (css: string) => {
+  const usesTailwind4 = TAILWIND_4_IMPORT.test(css);
+  const skipped: string[] = [];
+  if (usesTailwind4) {
+    // The browser build throws on these, which would drop every style
+    css = css.replace(TAILWIND_JS_AT_RULE, (_rule, kind, _quote, name) => {
+      skipped.push(`@${kind} "${name}"`);
+      return "";
+    });
+  }
+  return {
+    css,
+    usesTailwind4,
+    needsTailwind: usesTailwind4 || TAILWIND_3_DIRECTIVE.test(css),
+    warning:
+      skipped.length > 0
+        ? `Tailwind plugins and config files don't run in the browser preview. Skipped ${skipped.join(", ")}.`
+        : undefined,
+  };
+};
+
+/** Swaps almostnode's Tailwind 3 script for the build that the project uses */
+export const injectTailwind = (
+  html: string,
+  vfs: VirtualFS,
+  usesTailwind4: boolean,
+  styleTags: string[] = [],
+): string => {
+  const version = requestedVersion(vfs, "tailwindcss");
+  const tags: string[] = [];
+  if (usesTailwind4) {
+    html = html.replace(TAILWIND_3_CONFIG_SCRIPT, "");
+    tags.push(
+      `<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@${version ?? 4}"></script>`,
+    );
+  } else if ((majorVersion(version ?? "") ?? 3) < 4) {
+    tags.push(TAILWIND_3_SCRIPT);
+  }
+  return html.replace(TAILWIND_3_SCRIPT, () =>
+    [...tags, ...styleTags].join("\n"),
+  );
+};
+
+export const removeGlobalCssLinks = (html: string): string =>
+  html.replace(GLOBAL_CSS_LINK, "");
+
 /**
  * Puts a page's CSS in its HTML, with the Tailwind browser build that
  * matches the project. almostnode always loads Tailwind 3 and only links
@@ -32,38 +79,20 @@ export const injectStyles = (
   css: string,
   vfs: VirtualFS,
 ): string => {
-  const usesTailwind4 = TAILWIND_4_IMPORT.test(css);
-  const version = requestedVersion(vfs, "tailwindcss");
-  const skipped: string[] = [];
+  const adapted = adaptTailwindCss(css);
   const tags: string[] = [];
-
-  if (usesTailwind4) {
-    html = html.replace(TAILWIND_3_CONFIG_SCRIPT, "");
+  if (adapted.warning) {
     tags.push(
-      `<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@${version ?? 4}"></script>`,
+      `<script>console.warn(${JSON.stringify(adapted.warning)})</script>`,
     );
-    // The browser build throws on these, which would drop every style
-    css = css.replace(TAILWIND_JS_AT_RULE, (_rule, kind, _quote, name) => {
-      skipped.push(`@${kind} "${name}"`);
-      return "";
-    });
-  } else if ((majorVersion(version ?? "") ?? 3) < 4) {
-    tags.push(TAILWIND_3_SCRIPT);
   }
-
-  if (skipped.length > 0) {
-    const message = `Tailwind plugins and config files don't run in the browser preview. Skipped ${skipped.join(", ")}.`;
-    tags.push(`<script>console.warn(${JSON.stringify(message)})</script>`);
-  }
-
-  if (css) {
+  if (adapted.css) {
     tags.push(
-      usesTailwind4 || TAILWIND_3_DIRECTIVE.test(css)
-        ? tailwindSource(css)
-        : `<style>${css.replaceAll("</style", "<\\/style")}</style>`,
+      adapted.needsTailwind
+        ? tailwindSource(adapted.css)
+        : `<style>${adapted.css.replaceAll("</style", "<\\/style")}</style>`,
     );
-    html = html.replace(GLOBAL_CSS_LINK, "");
+    html = removeGlobalCssLinks(html);
   }
-
-  return html.replace(TAILWIND_3_SCRIPT, () => tags.join("\n"));
+  return injectTailwind(html, vfs, adapted.usesTailwind4, tags);
 };
