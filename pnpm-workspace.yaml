@@ -17,3 +17,5 @@ allowBuilds:
   nx: true
   puppeteer: false
   turbo: true
+patchedDependencies:
+  almostnode@0.2.14: patches/almostnode@0.2.14.patch

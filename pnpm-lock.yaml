@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  almostnode@0.2.14: 34455d86da58bb7b5bbff8b1ebdb9c1e6892d10353fa6b639d985c10fc0f3ace
+
 importers:
 
   .:
@@ -250,7 +253,7 @@ importers:
     dependencies:
       almostnode:
         specifier: 0.2.14
-        version: 0.2.14(react@19.3.1)(rollup@5.1.0)(supports-color@8.1.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+        version: 0.2.14(patch_hash=34455d86da58bb7b5bbff8b1ebdb9c1e6892d10353fa6b639d985c10fc0f3ace)(react@19.3.1)(rollup@5.1.0)(supports-color@8.1.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -13012,7 +13015,7 @@ snapshots:
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
 
-  almostnode@0.2.14(react@19.3.1)(rollup@5.1.0)(supports-color@8.1.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)):
+  almostnode@0.2.14(patch_hash=34455d86da58bb7b5bbff8b1ebdb9c1e6892d10353fa6b639d985c10fc0f3ace)(react@19.3.1)(rollup@5.1.0)(supports-color@8.1.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@ai-sdk/openai': 3.0.150(zod@4.6.7)
       '@ai-sdk/react': 3.0.354(react@19.3.1)(zod@4.6.7)
