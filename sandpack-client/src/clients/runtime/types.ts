@@ -108,6 +108,7 @@ export type SandpackRuntimeMessage = BaseSandpackMessage &
         }>;
       }
     | SandboxTestMessage
+    | { type: "evaluate"; command: string }
     | { type: "sign-in"; teamId: string }
     | { type: "sign-out" }
     | {
