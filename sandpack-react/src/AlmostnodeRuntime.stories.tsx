@@ -54,6 +54,12 @@ export default function Page() {
 };
 
 const viteReact: SandpackFiles = {
+  "/vite.config.js": `import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+});`,
   "/index.html": `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -86,9 +92,54 @@ export default function App() {
 }`,
   "/package.json": JSON.stringify(
     {
+      type: "module",
       scripts: { dev: "vite" },
       dependencies: { react: "^19.0.0", "react-dom": "^19.0.0" },
       devDependencies: { vite: "^7.0.0", "@vitejs/plugin-react": "^5.0.0" },
+    },
+    null,
+    2,
+  ),
+};
+
+const viteSvelte: SandpackFiles = {
+  "/vite.config.js": `import { defineConfig } from "vite";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+
+export default defineConfig({
+  plugins: [svelte()],
+});`,
+  "/index.html": `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Svelte 5 on almostnode</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>`,
+  "/src/main.js": `import { mount } from "svelte";
+import App from "./App.svelte";
+
+mount(App, { target: document.getElementById("app") });`,
+  "/src/App.svelte": `<script>
+  let count = $state(0);
+  let doubled = $derived(count * 2);
+</script>
+
+<button onclick={() => count++}>
+  Clicked {count} times, doubled is {doubled}
+</button>`,
+  "/package.json": JSON.stringify(
+    {
+      type: "module",
+      scripts: { dev: "vite" },
+      devDependencies: {
+        vite: "^7.0.0",
+        svelte: "^5.0.0",
+        "@sveltejs/vite-plugin-svelte": "^6.0.0",
+      },
     },
     null,
     2,
@@ -114,5 +165,13 @@ export const ViteReact = () => (
     customSetup={{ environment: "node" }}
     files={viteReact}
     options={{ ...options, activeFile: "/src/App.jsx" }}
+  />
+);
+
+export const ViteSvelte = () => (
+  <Sandpack
+    customSetup={{ environment: "node" }}
+    files={viteSvelte}
+    options={{ ...options, activeFile: "/src/App.svelte" }}
   />
 );

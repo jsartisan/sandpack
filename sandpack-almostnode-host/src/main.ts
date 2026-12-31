@@ -16,9 +16,12 @@ import {
 } from "../../sandpack-client/src/clients/node/runtime/almostnode/protocol";
 
 import { injectPreviewClient } from "./preview-client";
+import { startWebSocketBridge } from "./websocket-bridge";
 
 const container = createContainer();
 const { vfs, serverBridge } = container;
+
+startWebSocketBridge(serverBridge);
 
 const send = (event: HostEvent): void => {
   window.parent.postMessage(
@@ -39,11 +42,19 @@ const hmrTarget = {
 
 /**
  * Every HTML page a server returns gets the preview client, which lets
- * Sandpack inject its console, history and resize scripts
+ * Sandpack inject its console, history and resize scripts. Requests from the
+ * service worker carry no Host header (browsers withhold it), and Vite 5.4.12
+ * and later reject requests without an allowed host.
  */
 const handleRequest = serverBridge.handleRequest.bind(serverBridge);
-serverBridge.handleRequest = async (...args) => {
-  const response = await handleRequest(...args);
+serverBridge.handleRequest = async (port, method, url, headers, body) => {
+  const response = await handleRequest(
+    port,
+    method,
+    url,
+    { host: `localhost:${port}`, ...headers },
+    body,
+  );
   return injectPreviewClient(response);
 };
 
@@ -55,6 +66,59 @@ interface Shell {
 
 const shells = new Map<string, Shell>();
 
+/**
+ * Real Node processes need the project out of the filesystem root. Tools
+ * assume that a project never sits at "/": there, Vite's dependency scanner
+ * skips every source file, its watcher restarts Vite in a loop, and its
+ * package lookup never ends. almostnode's built-in servers read fixed paths
+ * at "/", so Sandpack's files start there, and move to PROJECT_DIR when the
+ * first Node process starts. Sandpack keeps using its own paths.
+ */
+const PROJECT_DIR = "/project";
+let projectRoot = "/";
+
+const toVfs = (path: string): string =>
+  projectRoot === "/" ? path : projectRoot + path;
+
+const fromVfs = (path: string): string | undefined => {
+  if (projectRoot === "/") return path;
+  return path.startsWith(`${projectRoot}/`)
+    ? path.slice(projectRoot.length)
+    : undefined;
+};
+
+const parentDir = (path: string): string =>
+  path.slice(0, path.lastIndexOf("/")) || "/";
+
+const writeFile = (path: string, content: string | Uint8Array): void => {
+  vfs.mkdirSync(parentDir(toVfs(path)), { recursive: true });
+  vfs.writeFileSync(toVfs(path), content);
+};
+
+const removePath = (path: string, recursive: boolean): void => {
+  if (!vfs.statSync(path).isDirectory()) {
+    vfs.unlinkSync(path);
+    return;
+  }
+  if (!recursive) throw new Error(`EISDIR: is a directory, rm '${path}'`);
+  for (const entry of vfs.readdirSync(path)) {
+    removePath(`${path === "/" ? "" : path}/${entry}`, true);
+  }
+  vfs.rmdirSync(path);
+};
+
+const moveProjectOutOfRoot = (): void => {
+  if (projectRoot !== "/") return;
+  // Set first, so the watch events of the move don't reach Sandpack as deletes
+  projectRoot = PROJECT_DIR;
+  vfs.mkdirSync(PROJECT_DIR, { recursive: true });
+  for (const entry of vfs.readdirSync("/")) {
+    if (`/${entry}` !== PROJECT_DIR) {
+      vfs.renameSync(`/${entry}`, `${PROJECT_DIR}/${entry}`);
+    }
+  }
+};
+
 const isExcluded = (path: string, excludes: string[]): boolean =>
   path.split("/").some((segment) => excludes.includes(segment));
 
@@ -64,11 +128,49 @@ const portFromArgs = (args: string[], fallback: number): number => {
   return Number.isInteger(value) ? value : fallback;
 };
 
+const readJson = (path: string): Record<string, unknown> | undefined => {
+  if (!vfs.existsSync(path)) return undefined;
+  return JSON.parse(vfs.readFileSync(path, "utf8")) as Record<string, unknown>;
+};
+
+/** The project lists the package, so it expects the real tool from npm */
+const dependsOn = (name: string): boolean => {
+  const pkg = readJson(toVfs("/package.json"));
+  const deps = {
+    ...(pkg?.dependencies ?? {}),
+    ...(pkg?.devDependencies ?? {}),
+  };
+  return name in deps;
+};
+
+/** `vite` becomes `node node_modules/vite/bin/vite.js`, as npm's .bin links do */
+const resolveBin = (command: string): string | undefined => {
+  const modules = toVfs("/node_modules");
+  for (const name of vfs.readdirSync(modules)) {
+    const scoped = name.startsWith("@")
+      ? vfs.readdirSync(`${modules}/${name}`).map((sub) => `${name}/${sub}`)
+      : [name];
+    for (const pkgName of scoped) {
+      const bin = readJson(`${modules}/${pkgName}/package.json`)?.bin;
+      const target =
+        typeof bin === "string"
+          ? pkgName.split("/").pop() === command && bin
+          : (bin as Record<string, string> | undefined)?.[command];
+      if (target) return `${modules}/${pkgName}/${target.replace(/^\.\//, "")}`;
+    }
+  }
+  return undefined;
+};
+
 const startDevServer = (
   command: string,
   args: string[],
 ): DevServer | undefined => {
-  if (command === "vite" && (args.length === 0 || args[0] === "dev")) {
+  if (
+    command === "vite" &&
+    (args.length === 0 || args[0] === "dev") &&
+    !dependsOn("vite")
+  ) {
     return new ViteDevServer(vfs, { port: portFromArgs(args, 5173) });
   }
 
@@ -118,7 +220,8 @@ const runShell = async ({
 
   if (server) {
     // almostnode's built-in Vite and Next.js servers load packages from a
-    // CDN, so they start without an install step
+    // CDN, so they start without an install step. A project that lists vite
+    // in package.json gets the real Vite from npm instead.
     send({
       type: "shell.progress",
       shellId,
@@ -144,6 +247,7 @@ const runShell = async ({
   // themselves with the bridge when they listen.
   const port = waitForServer();
   shells.set(shellId, { abort, port });
+  moveProjectOutOfRoot();
 
   send({
     type: "shell.progress",
@@ -151,6 +255,7 @@ const runShell = async ({
     progress: { state: "downloading_manifest" },
   });
   const install = await container.run("npm install", {
+    cwd: projectRoot,
     signal: abort.signal,
     onStdout: (data) => send({ type: "shell.stdout", shellId, data }),
     onStderr: (data) => send({ type: "shell.stderr", shellId, data }),
@@ -170,8 +275,10 @@ const runShell = async ({
     shellId,
     progress: { state: "starting_command" },
   });
+  const bin = resolveBin(command);
   void container
-    .run([command, ...args].join(" "), {
+    .run((bin ? ["node", bin, ...args] : [command, ...args]).join(" "), {
+      cwd: projectRoot,
       signal: abort.signal,
       onStdout: (data) => send({ type: "shell.stdout", shellId, data }),
       onStderr: (data) => send({ type: "shell.stderr", shellId, data }),
@@ -195,47 +302,30 @@ const handlers: {
 } = {
   "fs.init": ({ files }) => {
     for (const [path, content] of Object.entries(files)) {
-      vfs.mkdirSync(path.slice(0, path.lastIndexOf("/")) || "/", {
-        recursive: true,
-      });
-      vfs.writeFileSync(path, content);
+      writeFile(path, content);
     }
   },
-  "fs.readFile": ({ path }) => vfs.readFileSync(path, "utf8"),
-  "fs.writeFile": ({ path, content }) => {
-    vfs.mkdirSync(path.slice(0, path.lastIndexOf("/")) || "/", {
-      recursive: true,
-    });
-    vfs.writeFileSync(path, content);
-  },
+  "fs.readFile": ({ path }) => vfs.readFileSync(toVfs(path), "utf8"),
+  "fs.writeFile": ({ path, content }) => writeFile(path, content),
   "fs.stat": ({ path }) => {
-    const stats = vfs.statSync(path);
+    const stats = vfs.statSync(toVfs(path));
     return { type: stats.isDirectory() ? "dir" : "file" };
   },
   "fs.rm": ({ path, recursive, force }) => {
-    if (!vfs.existsSync(path)) {
+    if (!vfs.existsSync(toVfs(path))) {
       if (force) return;
       throw new Error(`ENOENT: no such file or directory, rm '${path}'`);
     }
-    if (!vfs.statSync(path).isDirectory()) {
-      vfs.unlinkSync(path);
-      return;
-    }
-    if (!recursive) throw new Error(`EISDIR: is a directory, rm '${path}'`);
-    for (const entry of vfs.readdirSync(path)) {
-      handlers["fs.rm"]({ path: `${path}/${entry}`, recursive, force });
-    }
-    vfs.rmdirSync(path);
+    removePath(toVfs(path), Boolean(recursive));
   },
   "fs.watch": ({ watchId, excludes }) => {
-    vfs.on("change", (path) => {
-      if (isExcluded(path, excludes)) return;
-      send({ type: "fs.watch", watchId, event: { type: "change", path } });
-    });
-    vfs.on("delete", (path) => {
-      if (isExcluded(path, excludes)) return;
-      send({ type: "fs.watch", watchId, event: { type: "remove", path } });
-    });
+    const forward = (type: "change" | "remove", vfsPath: string) => {
+      const path = fromVfs(vfsPath);
+      if (path === undefined || isExcluded(path, excludes)) return;
+      send({ type: "fs.watch", watchId, event: { type, path } });
+    };
+    vfs.on("change", (path) => forward("change", path));
+    vfs.on("delete", (path) => forward("remove", path));
   },
   "shell.run": runShell,
   "shell.kill": ({ shellId }) => {

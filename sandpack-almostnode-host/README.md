@@ -37,11 +37,19 @@ port 4174, which the Storybook stories under "Runtimes/almostnode" use.
 
 ## What runs
 
-- `vite` and `next dev` start almostnode's built-in dev servers. They are
-  lookalikes built on esbuild, not the real tools. They skip `npm install`,
-  load packages from esm.sh, and ignore `vite.config` plugins, so Svelte and
-  Vue projects do not work yet. Vite serves files under `/src` with HMR, and
-  Next.js supports the pages and app routers.
+- A project that lists `vite` in its `package.json` gets the real Vite from
+  npm, with its `vite.config` plugins. React through `@vitejs/plugin-react`
+  and Svelte 5 through `@sveltejs/vite-plugin-svelte` work, with HMR.
+- `vite` without that dependency, and `next dev`, start almostnode's built-in
+  dev servers. They are lookalikes built on esbuild, not the real tools. They
+  skip `npm install`, load packages from esm.sh, and ignore `vite.config`
+  plugins. Next.js supports the pages and app routers.
 - Any other start command runs `npm install`, then runs the command in
   almostnode. A server it starts with `http.createServer().listen()` becomes
-  the preview.
+  the preview, and WebSocket connections from the preview reach its `upgrade`
+  handler. Before the first such command, the project moves from `/` to
+  `/project`, because tools such as Vite misbehave at the filesystem root.
+
+almostnode 0.2.14 needs fixes for real Node tools to run. They live in
+`patches/almostnode@0.2.14.patch` at the repository root, which pnpm applies
+on install.
