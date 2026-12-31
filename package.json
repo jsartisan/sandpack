@@ -5,11 +5,11 @@
   "packageManager": "pnpm@12.30.1",
   "description": "",
   "scripts": {
-    "test": "turbo run test --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\"",
+    "test": "turbo run test --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\" --filter=\"sandpack-almostnode-host\"",
     "build": "turbo run build --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\" --filter=\"codesandbox-theme-docs\"",
     "build:client": "turbo run build --filter=\"@jsartisan/sandpack-client\"",
     "build:react": "turbo run build --filter=\"@jsartisan/sandpack-react\"",
-    "typecheck": "turbo run typecheck --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\"",
+    "typecheck": "turbo run typecheck --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\" --filter=\"sandpack-almostnode-host\"",
     "lint": "turbo run lint --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\"",
     "format": "turbo run format --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\"",
     "format:check": "turbo run format:check --filter=\"@jsartisan/**\" --filter=\"@codesandbox/**\"",
