@@ -88,6 +88,74 @@ const extendedTest = `describe('Jest-extended matchers are supported', () => {
 });
 `;
 
+const fakeTimersTest = `import { debounce } from './debounce';
+
+describe('jest.useFakeTimers', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  test('advanceTimersByTime runs a debounced call', () => {
+    const save = jest.fn();
+    const debounced = debounce(save, 1000);
+
+    debounced('a');
+    debounced('b');
+    jest.advanceTimersByTime(999);
+    expect(save).not.toHaveBeenCalled();
+
+    jest.advanceTimersByTime(1);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledWith('b');
+  });
+
+  test('runAllTimers skips a one hour wait', () => {
+    const done = jest.fn();
+    window.setTimeout(done, 60 * 60 * 1000);
+    jest.runAllTimers();
+    expect(done).toHaveBeenCalled();
+  });
+
+  test('advanceTimersByTimeAsync flushes promises', async () => {
+    const steps = [];
+    const run = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      steps.push('first');
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      steps.push('second');
+    };
+    run();
+    await jest.advanceTimersByTimeAsync(1000);
+    expect(steps).toEqual(['first', 'second']);
+  });
+
+  test('setSystemTime changes the date', () => {
+    jest.setSystemTime(new Date('2020-01-01T00:00:00Z'));
+    expect(new Date().getUTCFullYear()).toBe(2020);
+  });
+});
+`;
+
+const realTimersTest = `test('other files keep real timers', async () => {
+  const start = Date.now();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  expect(Date.now() - start).toBeGreaterThanOrEqual(49);
+});
+`;
+
+const debounce = `export const debounce = (fn, ms) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+};
+`;
+
 const add = "export const add = (a: number, b: number): number => a + b;";
 const sub = "export const sub = (a: number, b: number): number => a - b;";
 
@@ -238,6 +306,25 @@ export const ExtendedExpect: React.FC = () => {
       <SandpackLayout style={{ "--sp-layout-height": "70vh" } as CSSProperties}>
         <SandpackCodeEditor showRunButton={false} showLineNumbers />
         <SandpackTests />
+      </SandpackLayout>
+    </SandpackProvider>
+  );
+};
+
+export const FakeTimers: React.FC = () => {
+  return (
+    <SandpackProvider
+      customSetup={{ entry: "debounce.js" }}
+      files={{
+        "/debounce.test.js": fakeTimersTest,
+        "/debounce.js": debounce,
+        "/real.test.js": realTimersTest,
+      }}
+      theme={dracula}
+    >
+      <SandpackLayout style={{ "--sp-layout-height": "70vh" } as CSSProperties}>
+        <SandpackCodeEditor showRunButton={false} showLineNumbers />
+        <SandpackTests verbose />
       </SandpackLayout>
     </SandpackProvider>
   );

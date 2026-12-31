@@ -7,27 +7,37 @@ import { string } from "rollup-plugin-string";
 
 import pkg from "./package.json";
 
-const configs = [
-  {
-    input: "src/inject-scripts/consoleHook.ts",
-    output: {
-      file: "src/inject-scripts/dist/consoleHook.js",
-      format: "es",
-    },
-    plugins: [
-      typescript({
-        tsconfig: "./tsconfig.json",
-        compilerOptions: {
-          declaration: false,
-          outDir: "src/inject-scripts/dist",
-        },
-      }),
-      commonjs(),
-      nodeResolve(),
-      terser({ compress: { passes: 2 } }),
-    ],
-    external: [],
+const injectScript = (name, format) => ({
+  input: `src/inject-scripts/${name}.ts`,
+  output: {
+    file: `src/inject-scripts/dist/${name}.js`,
+    format,
   },
+  plugins: [
+    typescript({
+      tsconfig: "./tsconfig.json",
+      compilerOptions: {
+        declaration: false,
+        outDir: "src/inject-scripts/dist",
+      },
+    }),
+    // @sinonjs/fake-timers uses Node's `util` only to fake `util.promisify`.
+    replace({
+      preventAssignment: true,
+      delimiters: ["", ""],
+      values: { 'require("util").promisify': "undefined" },
+    }),
+    commonjs(),
+    nodeResolve(),
+    terser({ compress: { passes: 2 } }),
+  ],
+  external: [],
+});
+
+const configs = [
+  injectScript("consoleHook", "es"),
+  // "iife" because it runs as a global script, next to the app's own globals.
+  injectScript("fakeTimers", "iife"),
 
   {
     input: {
@@ -50,7 +60,7 @@ const configs = [
 
     plugins: [
       typescript({ tsconfig: "./tsconfig.json" }),
-      string({ include: "**/dist/consoleHook.js" }),
+      string({ include: "**/inject-scripts/dist/*.js" }),
       replace({
         preventAssignment: true,
         values: {

@@ -1,8 +1,12 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { dequal as deepEqual } from "dequal";
 
 import type { SandpackMessage } from "../..";
 import { nullthrows } from "../..";
 import { createError } from "../..";
+// get the bundled file, which contains all dependencies
+// @ts-ignore
+import fakeTimers from "../../inject-scripts/dist/fakeTimers.js";
 import type {
   BundlerState,
   ClientOptions,
@@ -405,6 +409,14 @@ export class SandpackRuntime extends SandpackClient {
       if (this.options.experimental_enableServiceWorker) {
         this.serviceWorkerHandshake();
       }
+    }
+
+    if (message.type === "run-all-tests" || message.type === "run-tests") {
+      // The bundler's test runner has no fake timers, so add them to its window.
+      // The bundler script that handles "evaluate" can load after the first
+      // registration and ignores every message until it receives one.
+      this.iframeProtocol.register();
+      this.iframeProtocol.dispatch({ type: "evaluate", command: fakeTimers });
     }
 
     this.iframeProtocol.dispatch(message);

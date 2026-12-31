@@ -514,6 +514,35 @@ export default () => (
 `}
 </CodeBlock>
 
+### Fake timers
+
+Use [Jest's fake timers](https://jestjs.io/docs/timer-mocks) to test code that depends on `setTimeout`, `setInterval`, or the current date without waiting for real time to pass.
+
+```js
+import { debounce } from "./debounce";
+
+beforeEach(() => {
+  jest.useFakeTimers();
+});
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+test("calls the function once after the delay", () => {
+  const save = jest.fn();
+  const debounced = debounce(save, 1000);
+
+  debounced();
+  debounced();
+  jest.advanceTimersByTime(1000);
+
+  expect(save).toHaveBeenCalledTimes(1);
+});
+```
+
+Fake timers apply only to the test file that turns them on. The `doNotFake`, `now`, `advanceTimers`, and `timerLimit` options work as they do in Jest. Legacy fake timers aren't supported.
+
 ### Hiding Tests
 
 You can hide the test files using the `visibleFiles` prop. Additionally, if you want to suppress test content and only show the test results, you can use the `hideTestsAndSuppressLogs` option.
